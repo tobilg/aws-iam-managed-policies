@@ -260225,8 +260225,8 @@
   },
   "AWSWAFReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSWAFReadOnlyAccess",
-    "latestVersionId": "v13",
-    "versionsCount": 13,
+    "latestVersionId": "v14",
+    "versionsCount": 14,
     "versions": {
       "v1": {
         "createdDate": "2015-10-06T20:43:45.000Z",
@@ -261171,15 +261171,231 @@
             }
           ]
         }
+      },
+      "v14": {
+        "createdDate": "2015-10-06T20:43:45.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowReadOnlyOfAWSWAFClassic",
+              "Effect": "Allow",
+              "Action": [
+                "waf:Get*",
+                "waf:List*",
+                "waf-regional:Get*",
+                "waf-regional:List*"
+              ],
+              "Resource": [
+                "arn:aws:waf::*:bytematchset/*",
+                "arn:aws:waf::*:ipset/*",
+                "arn:aws:waf::*:ratebasedrule/*",
+                "arn:aws:waf::*:rule/*",
+                "arn:aws:waf::*:sizeconstraintset/*",
+                "arn:aws:waf::*:sqlinjectionset/*",
+                "arn:aws:waf::*:webacl/*",
+                "arn:aws:waf::*:xssmatchset/*",
+                "arn:aws:waf::*:regexmatch/*",
+                "arn:aws:waf::*:regexpatternset/*",
+                "arn:aws:waf::*:geomatchset/*",
+                "arn:aws:waf::*:rulegroup/*",
+                "arn:aws:waf::*:changetoken/*",
+                "arn:aws:waf-regional:*:*:bytematchset/*",
+                "arn:aws:waf-regional:*:*:ipset/*",
+                "arn:aws:waf-regional:*:*:ratebasedrule/*",
+                "arn:aws:waf-regional:*:*:rule/*",
+                "arn:aws:waf-regional:*:*:sizeconstraintset/*",
+                "arn:aws:waf-regional:*:*:sqlinjectionset/*",
+                "arn:aws:waf-regional:*:*:webacl/*",
+                "arn:aws:waf-regional:*:*:xssmatchset/*",
+                "arn:aws:waf-regional:*:*:regexmatch/*",
+                "arn:aws:waf-regional:*:*:regexpatternset/*",
+                "arn:aws:waf-regional:*:*:geomatchset/*",
+                "arn:aws:waf-regional:*:*:rulegroup/*",
+                "arn:aws:waf-regional:*:*:changetoken/*"
+              ]
+            },
+            {
+              "Sid": "AllowWAFClassicGetWebACLForResource",
+              "Effect": "Allow",
+              "Action": [
+                "waf-regional:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:waf-regional:*:*:*/*"
+            },
+            {
+              "Sid": "AllowReadOnlyOfAWSWAF",
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:Get*",
+                "wafv2:List*",
+                "wafv2:Describe*",
+                "wafv2:CheckCapacity"
+              ],
+              "Resource": [
+                "arn:aws:wafv2:*:*:*/webacl/*/*",
+                "arn:aws:wafv2:*:*:*/ipset/*/*",
+                "arn:aws:wafv2:*:*:*/managedruleset/*/*",
+                "arn:aws:wafv2:*:*:*/rulegroup/*/*",
+                "arn:aws:wafv2:*:*:*/regexpatternset/*/*"
+              ]
+            },
+            {
+              "Sid": "AllowGetActionForCognito",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:cognito-idp:*:*:userpool/*"
+            },
+            {
+              "Sid": "AllowListActionsForCognito",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowGetActionForAppRunner",
+              "Effect": "Allow",
+              "Action": [
+                "apprunner:DescribeWebAclForService"
+              ],
+              "Resource": "arn:aws:apprunner:*:*:service/*/*"
+            },
+            {
+              "Sid": "AllowListActionsForAppRunner",
+              "Effect": "Allow",
+              "Action": [
+                "apprunner:ListServices",
+                "apprunner:ListAssociatedServicesForWebAcl"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowGetActionForAVA",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:GetVerifiedAccessInstanceWebAcl"
+              ],
+              "Resource": "arn:aws:ec2:*:*:verified-access-instance/*"
+            },
+            {
+              "Sid": "AllowListActionsForAVA",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVerifiedAccessInstanceWebAclAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowGetActionForAmplify",
+              "Effect": "Allow",
+              "Action": [
+                "amplify:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:amplify:*:*:apps/*"
+            },
+            {
+              "Sid": "AllowListActionsForAmplify",
+              "Effect": "Allow",
+              "Action": [
+                "amplify:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowGetActionsForAppSync",
+              "Effect": "Allow",
+              "Action": [
+                "appsync:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:appsync:*:*:apis/*"
+            },
+            {
+              "Sid": "AllowListActionsForAppSync",
+              "Effect": "Allow",
+              "Action": [
+                "appsync:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowGetActionsForELB",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:GetLoadBalancerWebACL"
+              ],
+              "Resource": "arn:aws:elasticloadbalancing:*:*:loadbalancer/app/*/*"
+            },
+            {
+              "Sid": "AllowListActionsForELB",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeWebACLAssociation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadActionsForAgentCoreGateway",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:GatewayGetWebACLForResource"
+              ],
+              "Resource": "arn:aws:bedrock-agentcore:*:*:gateway/*"
+            },
+            {
+              "Sid": "AllowListActionsForAgentCoreGateway",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:GatewayListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowReadActionsForELBProxy",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:GetProxyWafAssociation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowListActionsForELBProxy",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:ListProxyWafAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowGetActionForAmplifyGen3",
+              "Effect": "Allow",
+              "Action": [
+                "amplifygen3:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:amplifygen3:*:*:app/*"
+            },
+            {
+              "Sid": "AllowListActionsForAmplifyGen3",
+              "Effect": "Allow",
+              "Action": [
+                "amplifygen3:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-10-06T20:43:45.000Z",
-    "lastUpdatedDate": "2026-07-01T04:27:31.000Z"
+    "lastUpdatedDate": "2026-11-30T20:47:08.000Z"
   },
   "AWSWAFFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSWAFFullAccess",
-    "latestVersionId": "v18",
-    "versionsCount": 18,
+    "latestVersionId": "v19",
+    "versionsCount": 19,
     "versions": {
       "v1": {
         "createdDate": "2015-10-06T20:44:00.000Z",
@@ -263307,10 +263523,309 @@
             }
           ]
         }
+      },
+      "v19": {
+        "createdDate": "2015-10-06T20:44:00.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowUseOfAWSWAFClassic",
+              "Effect": "Allow",
+              "Action": [
+                "waf:*",
+                "waf-regional:*"
+              ],
+              "Resource": [
+                "arn:aws:waf::*:bytematchset/*",
+                "arn:aws:waf::*:ipset/*",
+                "arn:aws:waf::*:ratebasedrule/*",
+                "arn:aws:waf::*:rule/*",
+                "arn:aws:waf::*:sizeconstraintset/*",
+                "arn:aws:waf::*:sqlinjectionset/*",
+                "arn:aws:waf::*:webacl/*",
+                "arn:aws:waf::*:xssmatchset/*",
+                "arn:aws:waf::*:regexmatch/*",
+                "arn:aws:waf::*:regexpatternset/*",
+                "arn:aws:waf::*:geomatchset/*",
+                "arn:aws:waf::*:rulegroup/*",
+                "arn:aws:waf::*:changetoken/*",
+                "arn:aws:waf-regional:*:*:bytematchset/*",
+                "arn:aws:waf-regional:*:*:ipset/*",
+                "arn:aws:waf-regional:*:*:ratebasedrule/*",
+                "arn:aws:waf-regional:*:*:rule/*",
+                "arn:aws:waf-regional:*:*:sizeconstraintset/*",
+                "arn:aws:waf-regional:*:*:sqlinjectionset/*",
+                "arn:aws:waf-regional:*:*:webacl/*",
+                "arn:aws:waf-regional:*:*:xssmatchset/*",
+                "arn:aws:waf-regional:*:*:regexmatch/*",
+                "arn:aws:waf-regional:*:*:regexpatternset/*",
+                "arn:aws:waf-regional:*:*:geomatchset/*",
+                "arn:aws:waf-regional:*:*:rulegroup/*",
+                "arn:aws:waf-regional:*:*:changetoken/*"
+              ]
+            },
+            {
+              "Sid": "AllowWAFClassicGetWebACLForResource",
+              "Effect": "Allow",
+              "Action": [
+                "waf-regional:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:waf-regional:*:*:*/*"
+            },
+            {
+              "Sid": "AllowUseOfAWSWAF",
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:*"
+              ],
+              "Resource": [
+                "arn:aws:wafv2:*:*:*/webacl/*/*",
+                "arn:aws:wafv2:*:*:*/ipset/*/*",
+                "arn:aws:wafv2:*:*:*/managedruleset/*/*",
+                "arn:aws:wafv2:*:*:*/rulegroup/*/*",
+                "arn:aws:wafv2:*:*:*/regexpatternset/*/*"
+              ]
+            },
+            {
+              "Sid": "AllowDisassociateWebACL",
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:DisassociateWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowGetActionForPaymentsConnectedAccount",
+              "Effect": "Allow",
+              "Action": [
+                "payments:GetConnectedAccount"
+              ],
+              "Resource": "arn:aws:payments::*:connectedaccount/*"
+            },
+            {
+              "Sid": "AllowListActionsForALB",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeWebACLAssociation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForALB",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:SetWebAcl",
+                "elasticloadbalancing:CreateWebACLAssociation",
+                "elasticloadbalancing:DeleteWebACLAssociation",
+                "elasticloadbalancing:GetLoadBalancerWebACL"
+              ],
+              "Resource": "arn:aws:elasticloadbalancing:*:*:loadbalancer/app/*/*"
+            },
+            {
+              "Sid": "AllowActionsForAPIGateway",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:SetWebACL"
+              ],
+              "Resource": "arn:aws:apigateway:*::/restapis/*/stages/*"
+            },
+            {
+              "Sid": "AllowListActionsForAppSync",
+              "Effect": "Allow",
+              "Action": [
+                "appsync:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForAppSync",
+              "Effect": "Allow",
+              "Action": [
+                "appsync:SetWebACL",
+                "appsync:AssociateWebACL",
+                "appsync:DisassociateWebACL",
+                "appsync:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:appsync:*:*:apis/*"
+            },
+            {
+              "Sid": "AllowActionsForCognito",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:AssociateWebACL",
+                "cognito-idp:DisassociateWebACL",
+                "cognito-idp:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:cognito-idp:*:*:userpool/*"
+            },
+            {
+              "Sid": "AllowListActionsForCognito",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForAppRunner",
+              "Effect": "Allow",
+              "Action": [
+                "apprunner:AssociateWebAcl",
+                "apprunner:DisassociateWebAcl",
+                "apprunner:DescribeWebAclForService"
+              ],
+              "Resource": "arn:aws:apprunner:*:*:service/*/*"
+            },
+            {
+              "Sid": "AllowListActionsForAppRunner",
+              "Effect": "Allow",
+              "Action": [
+                "apprunner:ListServices",
+                "apprunner:ListAssociatedServicesForWebAcl"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForAVA",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssociateVerifiedAccessInstanceWebAcl",
+                "ec2:DisassociateVerifiedAccessInstanceWebAcl",
+                "ec2:GetVerifiedAccessInstanceWebAcl"
+              ],
+              "Resource": "arn:aws:ec2:*:*:verified-access-instance/*"
+            },
+            {
+              "Sid": "AllowListActionsForAVA",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVerifiedAccessInstanceWebAclAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForAmplify",
+              "Effect": "Allow",
+              "Action": [
+                "amplify:AssociateWebACL",
+                "amplify:DisassociateWebACL",
+                "amplify:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:amplify:*:*:apps/*"
+            },
+            {
+              "Sid": "AllowListActionsForAmplify",
+              "Effect": "Allow",
+              "Action": [
+                "amplify:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowLogGroupDescribeActions",
+              "Effect": "Allow",
+              "Action": [
+                "logs:DescribeResourcePolicies",
+                "logs:DescribeLogGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowLogDeliverySubscription",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogDelivery",
+                "logs:DeleteLogDelivery"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GrantLogDeliveryPermissionForS3Bucket",
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutBucketPolicy",
+                "s3:GetBucketPolicy"
+              ],
+              "Resource": [
+                "arn:aws:s3:::aws-waf-logs-*"
+              ]
+            },
+            {
+              "Sid": "GrantLogDeliveryPermissionForCloudWatchLogGroup",
+              "Effect": "Allow",
+              "Action": [
+                "logs:PutResourcePolicy"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "wafv2.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowActionsForAgentCoreGateway",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:GatewayAssociateWebACL",
+                "bedrock-agentcore:GatewayDisassociateWebACL",
+                "bedrock-agentcore:GatewayGetWebACLForResource"
+              ],
+              "Resource": "arn:aws:bedrock-agentcore:*:*:gateway/*"
+            },
+            {
+              "Sid": "AllowListActionsForAgentCoreGateway",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:GatewayListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForELBProxy",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:CreateProxyWafAssociation",
+                "elasticloadbalancing:DeleteProxyWafAssociation",
+                "elasticloadbalancing:GetProxyWafAssociation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowListActionsForELBProxy",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:ListProxyWafAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowActionsForAmplifyGen3",
+              "Effect": "Allow",
+              "Action": [
+                "amplifygen3:AssociateWebACL",
+                "amplifygen3:DisassociateWebACL",
+                "amplifygen3:GetWebACLForResource"
+              ],
+              "Resource": "arn:aws:amplifygen3:*:*:app/*"
+            },
+            {
+              "Sid": "AllowListActionsForAmplifyGen3",
+              "Effect": "Allow",
+              "Action": [
+                "amplifygen3:ListResourcesForWebACL"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-10-06T20:44:00.000Z",
-    "lastUpdatedDate": "2026-11-05T22:17:08.000Z"
+    "lastUpdatedDate": "2026-11-30T20:47:08.000Z"
   },
   "AmazonInspectorReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonInspectorReadOnlyAccess",
@@ -490051,8 +490566,8 @@
   },
   "AWSCertificateManagerPrivateCAAuditor": {
     "arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAAuditor",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2018-10-23T16:51:08.000Z",
@@ -490160,15 +490675,47 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2018-10-23T16:51:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:CreateCertificateAuthorityAuditReport",
+                "acm-pca:DescribeCertificateAuthority",
+                "acm-pca:DescribeCertificateAuthorityAuditReport",
+                "acm-pca:GetCertificateAuthorityCsr",
+                "acm-pca:GetCertificateAuthorityCertificate",
+                "acm-pca:GetCertificate",
+                "acm-pca:GetPolicy",
+                "acm-pca:ListPermissions",
+                "acm-pca:ListTags",
+                "acm-pca:ListCertificateAuthorityReplicas",
+                "acm-pca:ListCertificateAuthorityAssociations"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:ListCertificateAuthorities"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-10-23T16:51:08.000Z",
-    "lastUpdatedDate": "2020-08-17T22:54:12.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:08.000Z"
   },
   "AWSCertificateManagerPrivateCAUser": {
     "arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAUser",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2018-10-23T16:53:33.000Z",
@@ -490442,10 +490989,64 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2018-10-23T16:53:33.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/EndEntityCertificate/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnNotLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/EndEntityCertificate/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:RevokeCertificate",
+                "acm-pca:GetCertificate",
+                "acm-pca:ListPermissions",
+                "acm-pca:ListCertificateAuthorityReplicas",
+                "acm-pca:ListCertificateAuthorityAssociations"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:ListCertificateAuthorities"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2018-10-23T16:53:33.000Z",
-    "lastUpdatedDate": "2026-02-12T17:58:48.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:08.000Z"
   },
   "AWSCertificateManagerPrivateCAFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAFullAccess",
@@ -490473,8 +491074,8 @@
   },
   "AWSCertificateManagerPrivateCAReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAReadOnly",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2018-10-23T16:57:04.000Z",
@@ -490535,10 +491136,33 @@
             "Resource": "*"
           }
         }
+      },
+      "v4": {
+        "createdDate": "2018-10-23T16:57:04.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": {
+            "Effect": "Allow",
+            "Action": [
+              "acm-pca:DescribeCertificateAuthority",
+              "acm-pca:DescribeCertificateAuthorityAuditReport",
+              "acm-pca:ListCertificateAuthorities",
+              "acm-pca:GetCertificateAuthorityCsr",
+              "acm-pca:GetCertificateAuthorityCertificate",
+              "acm-pca:GetCertificate",
+              "acm-pca:GetPolicy",
+              "acm-pca:ListPermissions",
+              "acm-pca:ListTags",
+              "acm-pca:ListCertificateAuthorityReplicas",
+              "acm-pca:ListCertificateAuthorityAssociations"
+            ],
+            "Resource": "*"
+          }
+        }
       }
     },
     "createdDate": "2018-10-23T16:57:04.000Z",
-    "lastUpdatedDate": "2020-08-17T22:54:22.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:07.000Z"
   },
   "CloudTrailServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/CloudTrailServiceRolePolicy",
@@ -542174,8 +542798,8 @@
   },
   "AWSCertificateManagerPrivateCAPrivilegedUser": {
     "arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAPrivilegedUser",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2019-06-20T17:43:13.000Z",
@@ -542384,10 +543008,64 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2019-06-20T17:43:13.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/*CACertificate*/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnNotLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/*CACertificate*/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:RevokeCertificate",
+                "acm-pca:GetCertificate",
+                "acm-pca:ListPermissions",
+                "acm-pca:ListCertificateAuthorityReplicas",
+                "acm-pca:ListCertificateAuthorityAssociations"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:ListCertificateAuthorities"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2019-06-20T17:43:13.000Z",
-    "lastUpdatedDate": "2026-02-12T18:00:06.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:08.000Z"
   },
   "LakeFormationDataAccessServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/LakeFormationDataAccessServiceRolePolicy",
@@ -963379,8 +964057,8 @@
   },
   "AWSElasticDisasterRecoveryEc2InstancePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSElasticDisasterRecoveryEc2InstancePolicy",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2022-05-26T12:30:18.000Z",
@@ -963724,10 +964402,100 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2022-05-26T12:30:18.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DRSEc2InstancePolicy1",
+              "Effect": "Allow",
+              "Action": [
+                "drs:GetAgentInstallationAssetsForDrs",
+                "drs:SendClientLogsForDrs",
+                "drs:SendClientMetricsForDrs",
+                "drs:CreateSourceServerForDrs",
+                "drs:CreateSourceNetwork"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "DRSEc2InstancePolicy2",
+              "Effect": "Allow",
+              "Action": [
+                "drs:TagResource"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-server/*",
+              "Condition": {
+                "StringEquals": {
+                  "drs:CreateAction": "CreateSourceServerForDrs"
+                }
+              }
+            },
+            {
+              "Sid": "DRSEc2InstancePolicy3",
+              "Effect": "Allow",
+              "Action": [
+                "drs:TagResource"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-network/*",
+              "Condition": {
+                "StringEquals": {
+                  "drs:CreateAction": "CreateSourceNetwork"
+                }
+              }
+            },
+            {
+              "Sid": "DRSEc2InstancePolicy4",
+              "Effect": "Allow",
+              "Action": [
+                "drs:SendAgentMetricsForDrs",
+                "drs:SendAgentLogsForDrs",
+                "drs:UpdateAgentSourcePropertiesForDrs",
+                "drs:UpdateAgentReplicationInfoForDrs",
+                "drs:UpdateAgentConversionInfoForDrs",
+                "drs:GetAgentCommandForDrs",
+                "drs:GetAgentConfirmedResumeInfoForDrs",
+                "drs:GetAgentRuntimeConfigurationForDrs",
+                "drs:UpdateAgentBacklogForDrs",
+                "drs:GetAgentReplicationInfoForDrs"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-server/*"
+            },
+            {
+              "Sid": "DRSEc2InstancePolicy5",
+              "Effect": "Allow",
+              "Action": [
+                "sts:AssumeRole",
+                "sts:TagSession"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/DRSCrossAccountAgentAuthorizedRole_*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/SourceInstanceARN": "${ec2:SourceInstanceARN}"
+                },
+                "ForAnyValue:StringEquals": {
+                  "sts:TransitiveTagKeys": "SourceInstanceARN"
+                }
+              }
+            },
+            {
+              "Sid": "DRSEc2InstancePolicy6",
+              "Effect": "Allow",
+              "Action": [
+                "drs:RebindSourceServer"
+              ],
+              "Resource": "arn:aws:drs:*:*:source-server/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2022-05-26T12:30:18.000Z",
-    "lastUpdatedDate": "2023-11-27T13:39:44.000Z"
+    "lastUpdatedDate": "2026-12-01T00:57:09.000Z"
   },
   "AWSApplicationMigrationAgentPolicy_v2": {
     "arn": "arn:aws:iam::aws:policy/service-role/AWSApplicationMigrationAgentPolicy_v2",
@@ -1035009,8 +1035777,8 @@
   },
   "AWSPrivateCAUser": {
     "arn": "arn:aws:iam::aws:policy/AWSPrivateCAUser",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-02-14T18:16:08.000Z",
@@ -1035219,10 +1035987,64 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-02-14T18:16:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/EndEntityCertificate/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnNotLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/EndEntityCertificate/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:RevokeCertificate",
+                "acm-pca:GetCertificate",
+                "acm-pca:ListPermissions",
+                "acm-pca:ListCertificateAuthorityReplicas",
+                "acm-pca:ListCertificateAuthorityAssociations"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:ListCertificateAuthorities"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-02-14T18:16:08.000Z",
-    "lastUpdatedDate": "2026-02-12T18:01:42.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:07.000Z"
   },
   "AWSPrivateCAFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSPrivateCAFullAccess",
@@ -1035250,8 +1036072,8 @@
   },
   "AWSPrivateCAPrivilegedUser": {
     "arn": "arn:aws:iam::aws:policy/AWSPrivateCAPrivilegedUser",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-02-14T18:26:02.000Z",
@@ -1035460,15 +1036282,69 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-02-14T18:26:02.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/*CACertificate*/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "acm-pca:IssueCertificate"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*",
+              "Condition": {
+                "ArnNotLike": {
+                  "acm-pca:TemplateArn": [
+                    "arn:aws:acm-pca:*:*:template/*CACertificate*/V*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:RevokeCertificate",
+                "acm-pca:GetCertificate",
+                "acm-pca:ListPermissions",
+                "acm-pca:ListCertificateAuthorityReplicas",
+                "acm-pca:ListCertificateAuthorityAssociations"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:ListCertificateAuthorities"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-02-14T18:26:02.000Z",
-    "lastUpdatedDate": "2026-02-12T18:00:11.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:07.000Z"
   },
   "AWSPrivateCAReadOnly": {
     "arn": "arn:aws:iam::aws:policy/AWSPrivateCAReadOnly",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-02-14T18:30:50.000Z",
@@ -1035490,15 +1036366,38 @@
             "Resource": "*"
           }
         }
+      },
+      "v2": {
+        "createdDate": "2023-02-14T18:30:50.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": {
+            "Effect": "Allow",
+            "Action": [
+              "acm-pca:DescribeCertificateAuthority",
+              "acm-pca:DescribeCertificateAuthorityAuditReport",
+              "acm-pca:ListCertificateAuthorities",
+              "acm-pca:GetCertificateAuthorityCsr",
+              "acm-pca:GetCertificateAuthorityCertificate",
+              "acm-pca:GetCertificate",
+              "acm-pca:GetPolicy",
+              "acm-pca:ListPermissions",
+              "acm-pca:ListTags",
+              "acm-pca:ListCertificateAuthorityReplicas",
+              "acm-pca:ListCertificateAuthorityAssociations"
+            ],
+            "Resource": "*"
+          }
+        }
       }
     },
     "createdDate": "2023-02-14T18:30:50.000Z",
-    "lastUpdatedDate": "2023-02-14T18:30:50.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:07.000Z"
   },
   "AWSPrivateCAAuditor": {
     "arn": "arn:aws:iam::aws:policy/AWSPrivateCAAuditor",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2023-02-14T18:33:44.000Z",
@@ -1035529,10 +1036428,42 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2023-02-14T18:33:44.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:CreateCertificateAuthorityAuditReport",
+                "acm-pca:DescribeCertificateAuthority",
+                "acm-pca:DescribeCertificateAuthorityAuditReport",
+                "acm-pca:GetCertificateAuthorityCsr",
+                "acm-pca:GetCertificateAuthorityCertificate",
+                "acm-pca:GetCertificate",
+                "acm-pca:GetPolicy",
+                "acm-pca:ListPermissions",
+                "acm-pca:ListTags",
+                "acm-pca:ListCertificateAuthorityReplicas",
+                "acm-pca:ListCertificateAuthorityAssociations"
+              ],
+              "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "acm-pca:ListCertificateAuthorities"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-02-14T18:33:44.000Z",
-    "lastUpdatedDate": "2023-02-14T18:33:44.000Z"
+    "lastUpdatedDate": "2026-12-01T14:27:08.000Z"
   },
   "AWSIotRoboRunnerServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIotRoboRunnerServiceRolePolicy",
@@ -1582120,8 +1583051,8 @@
   },
   "AWSServiceRoleForAIDevOpsPolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAIDevOpsPolicy",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2026-02-16T14:27:07.000Z",
@@ -1582345,10 +1583276,144 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2026-02-16T14:27:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "sid1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/AIDevOps"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchGetVendedMetrics",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "LatticeCreateResourceGateway",
+              "Effect": "Allow",
+              "Action": [
+                "vpc-lattice:CreateResourceGateway"
+              ],
+              "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/AWSAIDevOpsManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "LatticeTagResourceGateway",
+              "Effect": "Allow",
+              "Action": [
+                "vpc-lattice:TagResource"
+              ],
+              "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/AWSAIDevOpsManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "LatticeManageTaggedResourceGateways",
+              "Effect": "Allow",
+              "Action": [
+                "vpc-lattice:DeleteResourceGateway"
+              ],
+              "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AWSAIDevOpsManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "LatticeGetResourceGateway",
+              "Effect": "Allow",
+              "Action": [
+                "vpc-lattice:GetResourceGateway"
+              ],
+              "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AWSAIDevOpsManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeApis",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateLatticeServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/vpc-lattice.amazonaws.com/AWSServiceRoleForVpcLattice",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "vpc-lattice.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ManageAIDevOpsManagedNetworkScopes",
+              "Effect": "Allow",
+              "Action": [
+                "networkmanager:AssociateNetworkScopePrincipal",
+                "networkmanager:DeleteNetworkScope",
+                "networkmanager:DisassociateNetworkScopePrincipal"
+              ],
+              "Resource": "arn:aws:networkmanager:*:*:network-scope/*",
+              "Condition": {
+                "StringEquals": {
+                  "networkmanager:ManagedBy": "aidevops.amazonaws.com",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ReadAIDevOpsManagedNetworkScopes",
+              "Effect": "Allow",
+              "Action": [
+                "networkmanager:GetNetworkScope",
+                "networkmanager:ListNetworkScopePrincipals"
+              ],
+              "Resource": "arn:aws:networkmanager:*:*:network-scope/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-02-16T14:27:07.000Z",
-    "lastUpdatedDate": "2026-11-09T20:07:07.000Z"
+    "lastUpdatedDate": "2026-11-30T20:17:08.000Z"
   },
   "CloudWatchLogsAPIKeyAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchLogsAPIKeyAccess",
@@ -1583577,8 +1584642,8 @@
   },
   "AIDevOpsAgentAccessPolicy": {
     "arn": "arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy",
-    "latestVersionId": "v16",
-    "versionsCount": 16,
+    "latestVersionId": "v17",
+    "versionsCount": 17,
     "versions": {
       "v1": {
         "createdDate": "2026-03-26T03:42:09.000Z",
@@ -1598536,10 +1599601,1084 @@
             }
           ]
         }
+      },
+      "v17": {
+        "createdDate": "2026-03-26T03:42:09.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AIOPSServiceWriteAccess",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:StartQuery",
+                "support:CreateCase"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AIOPSServiceAccess",
+              "Effect": "Allow",
+              "Action": [
+                "access-analyzer:GetAnalyzer",
+                "access-analyzer:List*",
+                "acm-pca:Describe*",
+                "acm-pca:GetCertificate",
+                "acm-pca:GetCertificateAuthorityCertificate",
+                "acm-pca:GetCertificateAuthorityCsr",
+                "acm-pca:List*",
+                "acm:DescribeCertificate",
+                "acm:GetAccountConfiguration",
+                "acm:GetCertificate",
+                "acm:ListCertificates",
+                "aidevops:GetAsset",
+                "aidevops:GetAssetContent",
+                "aidevops:GetAssetFile",
+                "aidevops:GetKnowledgeItem",
+                "aidevops:ListAssetFiles",
+                "aidevops:ListAssets",
+                "aidevops:ListAssetTypes",
+                "aidevops:ListAssetVersions",
+                "aidevops:ListKnowledgeItems",
+                "airflow:GetEnvironment",
+                "airflow:List*",
+                "amplify:GetApp",
+                "amplify:GetBranch",
+                "amplify:GetDomainAssociation",
+                "amplify:List*",
+                "aoss:BatchGetCollection",
+                "aoss:BatchGetLifecyclePolicy",
+                "aoss:BatchGetVpcEndpoint",
+                "aoss:GetAccessPolicy",
+                "aoss:GetSecurityConfig",
+                "aoss:GetSecurityPolicy",
+                "aoss:List*",
+                "appconfig:GetApplication",
+                "appconfig:GetConfigurationProfile",
+                "appconfig:GetEnvironment",
+                "appconfig:GetHostedConfigurationVersion",
+                "appconfig:List*",
+                "appflow:Describe*",
+                "appflow:List*",
+                "application-autoscaling:Describe*",
+                "application-signals:BatchGetServiceLevelObjectiveBudgetReport",
+                "application-signals:GetService",
+                "application-signals:GetServiceLevelObjective",
+                "application-signals:List*",
+                "applicationinsights:Describe*",
+                "applicationinsights:List*",
+                "apprunner:Describe*",
+                "apprunner:List*",
+                "appstream:Describe*",
+                "appstream:List*",
+                "appsync:GetApiAssociation",
+                "appsync:GetDataSource",
+                "appsync:GetDomainName",
+                "appsync:GetFunction",
+                "appsync:GetGraphqlApi",
+                "appsync:GetGraphqlApiEnvironmentVariables",
+                "appsync:GetIntrospectionSchema",
+                "appsync:GetResolver",
+                "appsync:GetSourceApiAssociation",
+                "appsync:List*",
+                "aps:Describe*",
+                "aps:List*",
+                "arc-zonal-shift:GetManagedResource",
+                "arc-zonal-shift:List*",
+                "athena:GetCapacityAssignmentConfiguration",
+                "athena:GetCapacityReservation",
+                "athena:GetDataCatalog",
+                "athena:GetNamedQuery",
+                "athena:GetPreparedStatement",
+                "athena:GetWorkGroup",
+                "athena:List*",
+                "auditmanager:GetAssessment",
+                "auditmanager:List*",
+                "autoscaling:Describe*",
+                "backup-gateway:GetHypervisor",
+                "backup-gateway:List*",
+                "backup:Describe*",
+                "backup:GetBackupPlan",
+                "backup:GetBackupSelection",
+                "backup:GetBackupVaultAccessPolicy",
+                "backup:GetBackupVaultNotifications",
+                "backup:GetRestoreTestingPlan",
+                "backup:GetRestoreTestingSelection",
+                "backup:List*",
+                "batch:DescribeComputeEnvironments",
+                "batch:DescribeJobQueues",
+                "batch:DescribeSchedulingPolicies",
+                "batch:List*",
+                "bcm-data-exports:Get*",
+                "bcm-data-exports:List*",
+                "bedrock:GetAgent",
+                "bedrock:GetAgentActionGroup",
+                "bedrock:GetAgentAlias",
+                "bedrock:GetAgentKnowledgeBase",
+                "bedrock:GetCustomModel",
+                "bedrock:GetDataSource",
+                "bedrock:GetFoundationModel",
+                "bedrock:GetGuardrail",
+                "bedrock:GetInferenceProfile",
+                "bedrock:GetKnowledgeBase",
+                "bedrock:GetModelInvocationLoggingConfiguration",
+                "bedrock:GetProvisionedModelThroughput",
+                "bedrock:List*",
+                "budgets:Describe*",
+                "budgets:List*",
+                "budgets:ViewBudget",
+                "ce:Describe*",
+                "ce:Get*",
+                "ce:List*",
+                "chatbot:Describe*",
+                "chatbot:GetMicrosoftTeamsChannelConfiguration",
+                "chatbot:List*",
+                "cleanrooms-ml:GetTrainingDataset",
+                "cleanrooms-ml:List*",
+                "cleanrooms:GetAnalysisTemplate",
+                "cleanrooms:GetCollaboration",
+                "cleanrooms:GetConfiguredTable",
+                "cleanrooms:GetConfiguredTableAnalysisRule",
+                "cleanrooms:GetConfiguredTableAssociation",
+                "cleanrooms:GetMembership",
+                "cleanrooms:List*",
+                "cloudformation:Describe*",
+                "cloudformation:GetResource",
+                "cloudformation:GetStackPolicy",
+                "cloudformation:GetTemplate",
+                "cloudformation:List*",
+                "cloudfront:Describe*",
+                "cloudfront:GetCachePolicy",
+                "cloudfront:GetCloudFrontOriginAccessIdentity",
+                "cloudfront:GetContinuousDeploymentPolicy",
+                "cloudfront:GetDistribution",
+                "cloudfront:GetDistributionConfig",
+                "cloudfront:GetFunction",
+                "cloudfront:GetKeyGroup",
+                "cloudfront:GetMonitoringSubscription",
+                "cloudfront:GetOriginAccessControl",
+                "cloudfront:GetOriginRequestPolicy",
+                "cloudfront:GetPublicKey",
+                "cloudfront:GetRealtimeLogConfig",
+                "cloudfront:GetResponseHeadersPolicy",
+                "cloudfront:List*",
+                "cloudtrail:Describe*",
+                "cloudtrail:GetChannel",
+                "cloudtrail:GetEventConfiguration",
+                "cloudtrail:GetEventDataStore",
+                "cloudtrail:GetEventSelectors",
+                "cloudtrail:GetInsightSelectors",
+                "cloudtrail:GetQueryResults",
+                "cloudtrail:GetResourcePolicy",
+                "cloudtrail:GetTrail",
+                "cloudtrail:GetTrailStatus",
+                "cloudtrail:List*",
+                "cloudtrail:LookupEvents",
+                "cloudwatch:Describe*",
+                "cloudwatch:GenerateQuery",
+                "cloudwatch:GetAlert",
+                "cloudwatch:GetContextGraph",
+                "cloudwatch:GetDashboard",
+                "cloudwatch:GetInsightRuleReport",
+                "cloudwatch:GetIntelligenceConfiguration",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:GetMetricStream",
+                "cloudwatch:GetOTelEnrichment",
+                "cloudwatch:GetProfileRecords",
+                "cloudwatch:GetRecords",
+                "cloudwatch:GetService",
+                "cloudwatch:GetServiceLevelObjective",
+                "cloudwatch:GetSpace",
+                "cloudwatch:GetTelemetryQueryResults",
+                "cloudwatch:List*",
+                "cloudwatch:StartTelemetryQuery",
+                "cloudwatch:StartTelemetryQuerySession",
+                "cloudwatch:StopTelemetryQuery",
+                "cloudwatch:StopTelemetryQuerySession",
+                "codeartifact:Describe*",
+                "codeartifact:GetDomainPermissionsPolicy",
+                "codeartifact:GetRepositoryPermissionsPolicy",
+                "codeartifact:List*",
+                "codebuild:BatchGetFleets",
+                "codebuild:List*",
+                "codecommit:BatchDescribe*",
+                "codecommit:BatchGet*",
+                "codecommit:Describe*",
+                "codecommit:EvaluatePullRequestApprovalRules",
+                "codecommit:GetApprovalRuleTemplate",
+                "codecommit:GetBranch",
+                "codecommit:GetComment",
+                "codecommit:GetCommentReactions",
+                "codecommit:GetCommentsForComparedCommit",
+                "codecommit:GetCommentsForPullRequest",
+                "codecommit:GetCommit",
+                "codecommit:GetCommitHistory",
+                "codecommit:GetCommitsFromMergeBase",
+                "codecommit:GetDifferences",
+                "codecommit:GetMergeCommit",
+                "codecommit:GetMergeConflicts",
+                "codecommit:GetMergeOptions",
+                "codecommit:GetObjectIdentifier",
+                "codecommit:GetPullRequest",
+                "codecommit:GetPullRequestApprovalStates",
+                "codecommit:GetPullRequestOverrideState",
+                "codecommit:GetReferences",
+                "codecommit:GetRepository",
+                "codecommit:GetRepositoryTriggers",
+                "codecommit:GetTree",
+                "codecommit:GetUploadArchiveStatus",
+                "codecommit:List*",
+                "codedeploy:BatchGetDeployments",
+                "codedeploy:BatchGetDeploymentTargets",
+                "codedeploy:GetApplication",
+                "codedeploy:GetDeploymentConfig",
+                "codedeploy:GetDeploymentTarget",
+                "codedeploy:List*",
+                "codeguru-profiler:Describe*",
+                "codeguru-profiler:GetNotificationConfiguration",
+                "codeguru-profiler:GetPolicy",
+                "codeguru-profiler:List*",
+                "codeguru-reviewer:Describe*",
+                "codeguru-reviewer:List*",
+                "codepipeline:GetPipeline",
+                "codepipeline:GetPipelineState",
+                "codepipeline:List*",
+                "codestar-connections:GetConnection",
+                "codestar-connections:GetRepositoryLink",
+                "codestar-connections:GetSyncConfiguration",
+                "codestar-connections:List*",
+                "codestar-notifications:Describe*",
+                "codestar-notifications:List*",
+                "cognito-identity:DescribeIdentityPool",
+                "cognito-identity:GetIdentityPoolRoles",
+                "cognito-identity:ListIdentityPools",
+                "cognito-identity:ListTagsForResource",
+                "cognito-idp:AdminListGroupsForUser",
+                "cognito-idp:DescribeIdentityProvider",
+                "cognito-idp:DescribeResourceServer",
+                "cognito-idp:DescribeRiskConfiguration",
+                "cognito-idp:DescribeUserImportJob",
+                "cognito-idp:DescribeUserPool",
+                "cognito-idp:DescribeUserPoolDomain",
+                "cognito-idp:GetGroup",
+                "cognito-idp:GetLogDeliveryConfiguration",
+                "cognito-idp:GetUICustomization",
+                "cognito-idp:GetUserPoolMfaConfig",
+                "cognito-idp:GetWebACLForResource",
+                "cognito-idp:ListGroups",
+                "cognito-idp:ListIdentityProviders",
+                "cognito-idp:ListResourceServers",
+                "cognito-idp:ListUserPoolClients",
+                "cognito-idp:ListUserPools",
+                "cognito-idp:ListTagsForResource",
+                "comprehend:Describe*",
+                "comprehend:List*",
+                "config:Describe*",
+                "config:GetAggregateResourceConfig",
+                "config:GetStoredQuery",
+                "config:List*",
+                "config:SelectAggregateResourceConfig",
+                "connect:Describe*",
+                "connect:GetMetricDataV2",
+                "connect:GetTaskTemplate",
+                "connect:List*",
+                "cur:Describe*",
+                "cur:Get*",
+                "databrew:Describe*",
+                "databrew:List*",
+                "datapipeline:Describe*",
+                "datapipeline:GetPipelineDefinition",
+                "datapipeline:List*",
+                "datasync:Describe*",
+                "datasync:List*",
+                "deadline:GetFarm",
+                "deadline:GetFleet",
+                "deadline:GetLicenseEndpoint",
+                "deadline:GetMonitor",
+                "deadline:GetQueue",
+                "deadline:GetQueueEnvironment",
+                "deadline:GetQueueFleetAssociation",
+                "deadline:GetStorageProfile",
+                "deadline:List*",
+                "detective:GetMembers",
+                "detective:List*",
+                "devicefarm:GetDevicePool",
+                "devicefarm:GetInstanceProfile",
+                "devicefarm:GetNetworkProfile",
+                "devicefarm:GetProject",
+                "devicefarm:GetTestGridProject",
+                "devicefarm:GetVPCEConfiguration",
+                "devicefarm:List*",
+                "devops-guru:Describe*",
+                "devops-guru:GetResourceCollection",
+                "devops-guru:List*",
+                "directconnect:DescribeConnections",
+                "directconnect:DescribeDirectConnectGatewayAssociations",
+                "directconnect:DescribeDirectConnectGatewayAttachments",
+                "directconnect:DescribeDirectConnectGateways",
+                "directconnect:DescribeHostedConnections",
+                "directconnect:DescribeInterconnects",
+                "directconnect:DescribeLags",
+                "directconnect:DescribeTags",
+                "directconnect:DescribeVirtualGateways",
+                "directconnect:DescribeVirtualInterfaces",
+                "directconnect:ListVirtualInterfaceRoutes",
+                "dms:Describe*",
+                "dms:List*",
+                "ds:Describe*",
+                "dynamodb:Describe*",
+                "dynamodb:GetResourcePolicy",
+                "dynamodb:List*",
+                "ec2:Describe*",
+                "ec2:GetActiveVpnTunnelStatus",
+                "ec2:GetAssociatedEnclaveCertificateIamRoles",
+                "ec2:GetAssociatedIpv6PoolCidrs",
+                "ec2:GetAwsNetworkPerformanceData",
+                "ec2:GetCapacityManagerAttributes",
+                "ec2:GetCapacityManagerMetricData",
+                "ec2:GetCapacityManagerMonitoredTagKeys",
+                "ec2:GetIpamDiscoveredAccounts",
+                "ec2:GetIpamDiscoveredPublicAddresses",
+                "ec2:GetIpamDiscoveredResourceCidrs",
+                "ec2:GetIpamPoolAllocations",
+                "ec2:GetIpamPoolCidrs",
+                "ec2:GetIpamResourceCidrs",
+                "ec2:GetManagedPrefixListAssociations",
+                "ec2:GetManagedPrefixListEntries",
+                "ec2:GetNetworkInsightsAccessScopeContent",
+                "ec2:GetRouteServerPropagations",
+                "ec2:GetRouteServerRoutingDatabase",
+                "ec2:GetSnapshotBlockPublicAccessState",
+                "ec2:GetSubnetCidrReservations",
+                "ec2:GetTransitGatewayAttachmentPropagations",
+                "ec2:GetTransitGatewayMulticastDomainAssociations",
+                "ec2:GetTransitGatewayPolicyTableEntries",
+                "ec2:GetTransitGatewayPrefixListReferences",
+                "ec2:GetTransitGatewayRouteTableAssociations",
+                "ec2:GetTransitGatewayRouteTablePropagations",
+                "ec2:GetVerifiedAccessEndpointPolicy",
+                "ec2:GetVerifiedAccessGroupPolicy",
+                "ec2:GetVerifiedAccessInstanceWebAcl",
+                "ec2:GetVpcResourcesBlockingEncryptionEnforcement",
+                "ec2:GetVpnConnectionDeviceTypes",
+                "ec2:GetVpnTunnelReplacementStatus",
+                "ec2:SearchLocalGatewayRoutes",
+                "ec2:SearchTransitGatewayRoutes",
+                "ecr:Describe*",
+                "ecr:GetLifecyclePolicy",
+                "ecr:GetRegistryPolicy",
+                "ecr:GetRepositoryPolicy",
+                "ecr:List*",
+                "ecs:Describe*",
+                "ecs:List*",
+                "eks:AccessKubernetesApi",
+                "eks:Describe*",
+                "eks:List*",
+                "elasticache:Describe*",
+                "elasticache:List*",
+                "elasticbeanstalk:Describe*",
+                "elasticbeanstalk:List*",
+                "elasticfilesystem:Describe*",
+                "elasticloadbalancing:GetResourcePolicy",
+                "elasticloadbalancing:GetTrustStoreCaCertificatesBundle",
+                "elasticloadbalancing:GetTrustStoreRevocationContent",
+                "elasticloadbalancing:Describe*",
+                "elasticmapreduce:Describe*",
+                "elasticmapreduce:List*",
+                "emr-containers:Describe*",
+                "emr-containers:List*",
+                "emr-serverless:GetApplication",
+                "emr-serverless:List*",
+                "es:Describe*",
+                "es:List*",
+                "events:Describe*",
+                "events:List*",
+                "evidently:GetExperiment",
+                "evidently:GetFeature",
+                "evidently:GetLaunch",
+                "evidently:GetProject",
+                "evidently:GetSegment",
+                "evidently:List*",
+                "firehose:Describe*",
+                "firehose:List*",
+                "fis:GetExperimentTemplate",
+                "fis:GetTargetAccountConfiguration",
+                "fis:List*",
+                "fms:GetNotificationChannel",
+                "fms:GetPolicy",
+                "fms:List*",
+                "forecast:Describe*",
+                "forecast:List*",
+                "frauddetector:BatchGetVariable",
+                "frauddetector:Describe*",
+                "frauddetector:GetDetectors",
+                "frauddetector:GetDetectorVersion",
+                "frauddetector:GetEntityTypes",
+                "frauddetector:GetEventTypes",
+                "frauddetector:GetExternalModels",
+                "frauddetector:GetLabels",
+                "frauddetector:GetListElements",
+                "frauddetector:GetListsMetadata",
+                "frauddetector:GetModelVersion",
+                "frauddetector:GetOutcomes",
+                "frauddetector:GetRules",
+                "frauddetector:GetVariables",
+                "frauddetector:List*",
+                "fsx:Describe*",
+                "gamelift:Describe*",
+                "gamelift:List*",
+                "globalaccelerator:Describe*",
+                "globalaccelerator:List*",
+                "glue:BatchGetJobs",
+                "glue:GetClassifier",
+                "glue:GetClassifiers",
+                "glue:GetCrawler",
+                "glue:GetCrawlerMetrics",
+                "glue:GetCrawlers",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetDataCatalogEncryptionSettings",
+                "glue:GetDataQualityResult",
+                "glue:GetJob",
+                "glue:GetJobBookmark",
+                "glue:GetJobRun",
+                "glue:GetJobRuns",
+                "glue:getPartition",
+                "glue:GetPartitions",
+                "glue:GetRegistry",
+                "glue:GetResourcePolicy",
+                "glue:GetSchema",
+                "glue:GetSchemaVersion",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetTags",
+                "glue:GetTrigger",
+                "glue:GetSecurityConfiguration",
+                "glue:GetSecurityConfigurations",
+                "glue:GetWorkflow",
+                "glue:GetWorkflowRun",
+                "glue:List*",
+                "glue:querySchemaVersionMetadata",
+                "grafana:Describe*",
+                "grafana:List*",
+                "greengrass:Describe*",
+                "greengrass:GetDeployment",
+                "greengrass:List*",
+                "groundstation:GetConfig",
+                "groundstation:GetDataflowEndpointGroup",
+                "groundstation:GetMissionProfile",
+                "groundstation:List*",
+                "guardduty:GetDetector",
+                "guardduty:GetFilter",
+                "guardduty:GetFindings",
+                "guardduty:GetIPSet",
+                "guardduty:GetMalwareProtectionPlan",
+                "guardduty:GetMasterAccount",
+                "guardduty:GetMembers",
+                "guardduty:GetThreatIntelSet",
+                "guardduty:List*",
+                "health:Describe*",
+                "healthlake:Describe*",
+                "healthlake:List*",
+                "iam:GetGroup",
+                "iam:GetGroupPolicy",
+                "iam:GetInstanceProfile",
+                "iam:GetLoginProfile",
+                "iam:GetOpenIDConnectProvider",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion",
+                "iam:GetRole",
+                "iam:GetRolePolicy",
+                "iam:GetSAMLProvider",
+                "iam:GetServerCertificate",
+                "iam:GetServiceLinkedRoleDeletionStatus",
+                "iam:GetUser",
+                "iam:GetUserPolicy",
+                "iam:ListAccountAliases",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListEntitiesForPolicy",
+                "iam:ListOpenIDConnectProviders",
+                "iam:ListRolePolicies",
+                "iam:ListRoles",
+                "iam:ListServerCertificates",
+                "iam:ListUsers",
+                "iam:ListVirtualMFADevices",
+                "identitystore:DescribeGroup",
+                "identitystore:DescribeGroupMembership",
+                "identitystore:ListGroupMemberships",
+                "identitystore:ListGroups",
+                "imagebuilder:GetComponent",
+                "imagebuilder:GetContainerRecipe",
+                "imagebuilder:GetDistributionConfiguration",
+                "imagebuilder:GetImage",
+                "imagebuilder:GetImagePipeline",
+                "imagebuilder:GetImageRecipe",
+                "imagebuilder:GetInfrastructureConfiguration",
+                "imagebuilder:GetLifecyclePolicy",
+                "imagebuilder:GetWorkflow",
+                "imagebuilder:List*",
+                "inspector2:List*",
+                "inspector2:SearchVulnerabilities",
+                "inspector:Describe*",
+                "inspector:List*",
+                "internetmonitor:GetHealthEvent",
+                "internetmonitor:GetInternetEvent",
+                "internetmonitor:GetMonitor",
+                "internetmonitor:GetQueryResults",
+                "internetmonitor:GetQueryStatus",
+                "internetmonitor:List*",
+                "internetmonitor:StartQuery",
+                "iot:Describe*",
+                "iot:GetPackage",
+                "iot:GetPackageVersion",
+                "iot:GetPolicy",
+                "iot:GetThingShadow",
+                "iot:GetTopicRule",
+                "iot:GetTopicRuleDestination",
+                "iot:GetV2LoggingOptions",
+                "iot:List*",
+                "iotanalytics:Describe*",
+                "iotanalytics:List*",
+                "iotevents:Describe*",
+                "iotevents:List*",
+                "iotsitewise:Describe*",
+                "iotsitewise:List*",
+                "iotwireless:GetDestination",
+                "iotwireless:GetDeviceProfile",
+                "iotwireless:GetFuotaTask",
+                "iotwireless:GetMulticastGroup",
+                "iotwireless:GetNetworkAnalyzerConfiguration",
+                "iotwireless:GetServiceProfile",
+                "iotwireless:GetWirelessDevice",
+                "iotwireless:GetWirelessGateway",
+                "iotwireless:GetWirelessGatewayTaskDefinition",
+                "iotwireless:List*",
+                "ivs:GetChannel",
+                "ivs:GetEncoderConfiguration",
+                "ivs:GetPlaybackRestrictionPolicy",
+                "ivs:GetRecordingConfiguration",
+                "ivs:GetStage",
+                "ivs:List*",
+                "ivschat:GetLoggingConfiguration",
+                "ivschat:GetRoom",
+                "ivschat:List*",
+                "kafka:Describe*",
+                "kafka:GetClusterPolicy",
+                "kafka:List*",
+                "kafkaconnect:Describe*",
+                "kafkaconnect:List*",
+                "kendra:Describe*",
+                "kendra:List*",
+                "kinesis:Describe*",
+                "kinesis:GetResourcePolicy",
+                "kinesis:List*",
+                "kinesisanalytics:Describe*",
+                "kinesisanalytics:List*",
+                "kinesisvideo:Describe*",
+                "kms:DescribeCustomKeyStores",
+                "kms:DescribeKey",
+                "kms:GetKeyPolicy",
+                "kms:GetKeyRotationStatus",
+                "kms:GetParametersForImport",
+                "kms:GetPublicKey",
+                "kms:ListAliases",
+                "kms:ListGrants",
+                "kms:ListKeyPolicies",
+                "kms:ListKeyRotations",
+                "kms:ListKeys",
+                "kms:ListResourceTags",
+                "kms:ListRetirableGrants",
+                "lakeformation:Describe*",
+                "lakeformation:GetLFTag",
+                "lakeformation:GetResourceLFTags",
+                "lakeformation:List*",
+                "lambda:GetAlias",
+                "lambda:GetCodeSigningConfig",
+                "lambda:GetEventSourceMapping",
+                "lambda:GetFunctionCodeSigningConfig",
+                "lambda:GetFunctionConfiguration",
+                "lambda:GetFunctionEventInvokeConfig",
+                "lambda:GetFunctionRecursionConfig",
+                "lambda:GetFunctionUrlConfig",
+                "lambda:GetLayerVersion",
+                "lambda:GetLayerVersionPolicy",
+                "lambda:GetPolicy",
+                "lambda:GetProvisionedConcurrencyConfig",
+                "lambda:GetRuntimeManagementConfig",
+                "lambda:List*",
+                "launchwizard:GetDeployment",
+                "launchwizard:List*",
+                "license-manager:GetLicense",
+                "license-manager:List*",
+                "lightsail:GetAlarms",
+                "lightsail:GetBuckets",
+                "lightsail:GetCertificates",
+                "lightsail:GetContainerServices",
+                "lightsail:GetDisk",
+                "lightsail:GetDisks",
+                "lightsail:GetInstance",
+                "lightsail:GetInstances",
+                "lightsail:GetLoadBalancer",
+                "lightsail:GetLoadBalancers",
+                "lightsail:GetLoadBalancerTlsCertificates",
+                "lightsail:GetStaticIp",
+                "lightsail:GetStaticIps",
+                "logs:Describe*",
+                "logs:FilterLogEvents",
+                "logs:GetDataProtectionPolicy",
+                "logs:GetDelivery",
+                "logs:GetDeliveryDestination",
+                "logs:GetDeliveryDestinationPolicy",
+                "logs:GetDeliverySource",
+                "logs:GetLogAnomalyDetector",
+                "logs:GetLogDelivery",
+                "logs:GetLogEvents",
+                "logs:GetLogGroupFields",
+                "logs:GetQueryResults",
+                "logs:List*",
+                "logs:StartQuery",
+                "logs:StopLiveTail",
+                "logs:StopQuery",
+                "logs:TestMetricFilter",
+                "m2:GetApplication",
+                "m2:GetEnvironment",
+                "m2:List*",
+                "macie2:GetAllowList",
+                "macie2:GetCustomDataIdentifier",
+                "macie2:GetFindingsFilter",
+                "macie2:GetMacieSession",
+                "macie2:List*",
+                "mediaconnect:Describe*",
+                "mediaconnect:List*",
+                "medialive:Describe*",
+                "medialive:GetCloudWatchAlarmTemplate",
+                "medialive:GetCloudWatchAlarmTemplateGroup",
+                "medialive:GetEventBridgeRuleTemplate",
+                "medialive:GetEventBridgeRuleTemplateGroup",
+                "medialive:GetSignalMap",
+                "medialive:List*",
+                "mediapackage-vod:Describe*",
+                "mediapackage-vod:List*",
+                "mediapackage:Describe*",
+                "mediapackage:List*",
+                "mediapackagev2:GetChannel",
+                "mediapackagev2:GetChannelGroup",
+                "mediapackagev2:GetChannelPolicy",
+                "mediapackagev2:GetOriginEndpoint",
+                "mediapackagev2:GetOriginEndpointPolicy",
+                "mediapackagev2:List*",
+                "memorydb:Describe*",
+                "memorydb:List*",
+                "mobiletargeting:GetInAppTemplate",
+                "mobiletargeting:List*",
+                "mq:Describe*",
+                "mq:List*",
+                "network-firewall:Describe*",
+                "network-firewall:List*",
+                "networkflowmonitor:GetMonitor",
+                "networkflowmonitor:GetQueryResultsMonitorTopContributors",
+                "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributors",
+                "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributorsData",
+                "networkflowmonitor:GetQueryStatusMonitorTopContributors",
+                "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributors",
+                "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributorsData",
+                "networkflowmonitor:GetScope",
+                "networkflowmonitor:ListMonitors",
+                "networkflowmonitor:ListScopes",
+                "networkflowmonitor:ListTagsForResource",
+                "networkmanager:Describe*",
+                "networkmanager:GetConnectAttachment",
+                "networkmanager:GetConnectPeer",
+                "networkmanager:GetCoreNetwork",
+                "networkmanager:GetCoreNetworkChangeEvents",
+                "networkmanager:GetCoreNetworkChangeSet",
+                "networkmanager:GetCoreNetworkPolicy",
+                "networkmanager:GetCustomerGatewayAssociations",
+                "networkmanager:GetDevices",
+                "networkmanager:GetDirectConnectGatewayAttachment",
+                "networkmanager:GetLinkAssociations",
+                "networkmanager:GetLinks",
+                "networkmanager:GetNetworkResourceCounts",
+                "networkmanager:GetNetworkResourceRelationships",
+                "networkmanager:GetNetworkResources",
+                "networkmanager:GetNetworkRoutes",
+                "networkmanager:GetNetworkScope",
+                "networkmanager:GetSites",
+                "networkmanager:GetSiteToSiteVpnAttachment",
+                "networkmanager:GetTransitGatewayPeering",
+                "networkmanager:GetTransitGatewayRegistrations",
+                "networkmanager:GetTransitGatewayRouteTableAttachment",
+                "networkmanager:GetVpcAttachment",
+                "networkmanager:List*",
+                "networkmanager:QueryTopology",
+                "networkmonitor:GetMonitor",
+                "networkmonitor:GetProbe",
+                "networkmonitor:ListMonitors",
+                "networkmonitor:ListTagsForResource",
+                "oam:GetLink",
+                "oam:GetSink",
+                "oam:GetSinkPolicy",
+                "oam:List*",
+                "observabilityadmin:ListDatasetIntegrations",
+                "omics:GetAnnotationStore",
+                "omics:GetReferenceStore",
+                "omics:GetRunGroup",
+                "omics:GetSequenceStore",
+                "omics:GetVariantStore",
+                "omics:GetWorkflow",
+                "omics:List*",
+                "organizations:Describe*",
+                "organizations:List*",
+                "osis:GetPipeline",
+                "osis:List*",
+                "payment-cryptography:GetAlias",
+                "payment-cryptography:GetKey",
+                "payment-cryptography:List*",
+                "pca-connector-ad:GetConnector",
+                "pca-connector-ad:GetDirectoryRegistration",
+                "pca-connector-ad:GetServicePrincipalName",
+                "pca-connector-ad:GetTemplate",
+                "pca-connector-ad:GetTemplateGroupAccessControlEntry",
+                "pca-connector-ad:List*",
+                "pca-connector-scep:GetChallengeMetadata",
+                "pca-connector-scep:GetConnector",
+                "pca-connector-scep:List*",
+                "personalize:Describe*",
+                "personalize:List*",
+                "pi:Describe*",
+                "pi:Get*",
+                "pi:List*",
+                "pipes:Describe*",
+                "pipes:List*",
+                "proton:GetEnvironmentTemplate",
+                "proton:GetServiceTemplate",
+                "proton:List*",
+                "qbusiness:GetApplication",
+                "qbusiness:GetDataSource",
+                "qbusiness:GetIndex",
+                "qbusiness:GetPlugin",
+                "qbusiness:GetRetriever",
+                "qbusiness:GetWebExperience",
+                "qbusiness:List*",
+                "ram:GetPermission",
+                "ram:GetResourceShareAssociations",
+                "ram:GetResourceShares",
+                "ram:List*",
+                "rds:Describe*",
+                "rds:List*",
+                "redshift-serverless:GetNamespace",
+                "redshift-serverless:GetWorkgroup",
+                "redshift-serverless:List*",
+                "redshift:Describe*",
+                "refactor-spaces:GetApplication",
+                "refactor-spaces:GetEnvironment",
+                "refactor-spaces:GetRoute",
+                "refactor-spaces:List*",
+                "rekognition:Describe*",
+                "rekognition:List*",
+                "resiliencehub:Describe*",
+                "resiliencehub:Get*",
+                "resiliencehub:List*",
+                "resource-explorer-2:GetDefaultView",
+                "resource-explorer-2:GetIndex",
+                "resource-explorer-2:GetView",
+                "resource-explorer-2:List*",
+                "resource-explorer-2:Search",
+                "resource-groups:GetGroup",
+                "resource-groups:GetGroupConfiguration",
+                "resource-groups:GetGroupQuery",
+                "resource-groups:GetTags",
+                "resource-groups:List*",
+                "route53-recovery-control-config:Describe*",
+                "route53-recovery-control-config:List*",
+                "route53-recovery-readiness:GetCell",
+                "route53-recovery-readiness:GetReadinessCheck",
+                "route53-recovery-readiness:GetRecoveryGroup",
+                "route53-recovery-readiness:GetResourceSet",
+                "route53-recovery-readiness:List*",
+                "route53:GetDNSSEC",
+                "route53:GetHealthCheck",
+                "route53:GetHealthCheckStatus",
+                "route53:GetHostedZone",
+                "route53:List*",
+                "route53profiles:GetProfile",
+                "route53profiles:GetProfileAssociation",
+                "route53profiles:GetProfileResourceAssociation",
+                "route53profiles:List*",
+                "route53resolver:GetFirewallDomainList",
+                "route53resolver:GetFirewallRuleGroup",
+                "route53resolver:GetFirewallRuleGroupAssociation",
+                "route53resolver:GetOutpostResolver",
+                "route53resolver:GetResolverConfig",
+                "route53resolver:GetResolverQueryLogConfig",
+                "route53resolver:GetResolverQueryLogConfigAssociation",
+                "route53resolver:GetResolverRule",
+                "route53resolver:GetResolverRuleAssociation",
+                "route53resolver:List*",
+                "rum:GetAppMonitor",
+                "rum:List*",
+                "s3-outposts:ListEndpoints",
+                "s3-outposts:ListOutpostsWithS3",
+                "s3:GetAccelerateConfiguration",
+                "s3:GetAccessGrant",
+                "s3:GetAccessGrantsInstance",
+                "s3:GetAccessGrantsLocation",
+                "s3:GetAccessPoint",
+                "s3:GetAccessPointConfigurationForObjectLambda",
+                "s3:GetAccessPointForObjectLambda",
+                "s3:GetAccessPointPolicy",
+                "s3:GetAccessPointPolicyForObjectLambda",
+                "s3:GetAccessPointPolicyStatusForObjectLambda",
+                "s3:GetAnalyticsConfiguration",
+                "s3:GetBucketAbac",
+                "s3:GetBucketAcl",
+                "s3:GetBucketCORS",
+                "s3:GetBucketLocation",
+                "s3:GetBucketLogging",
+                "s3:GetBucketMetadataTableConfiguration",
+                "s3:GetBucketNotification",
+                "s3:GetBucketObjectLockConfiguration",
+                "s3:GetBucketOwnershipControls",
+                "s3:GetBucketPolicy",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetBucketTagging",
+                "s3:GetBucketVersioning",
+                "s3:GetBucketWebsite",
+                "s3:GetEncryptionConfiguration",
+                "s3:GetIntelligentTieringConfiguration",
+                "s3:GetInventoryConfiguration",
+                "s3:GetLifecycleConfiguration",
+                "s3:GetMetricsConfiguration",
+                "s3:GetMultiRegionAccessPoint",
+                "s3:GetMultiRegionAccessPointPolicy",
+                "s3:GetMultiRegionAccessPointPolicyStatus",
+                "s3:GetReplicationConfiguration",
+                "s3:GetStorageLensConfiguration",
+                "s3:GetStorageLensConfigurationTagging",
+                "s3:GetStorageLensGroup",
+                "s3:ListAllMyBuckets",
+                "s3:ListTagsForResource",
+                "sagemaker:Describe*",
+                "sagemaker:List*",
+                "scheduler:GetSchedule",
+                "scheduler:GetScheduleGroup",
+                "scheduler:List*",
+                "schemas:Describe*",
+                "schemas:GetResourcePolicy",
+                "schemas:List*",
+                "secretsmanager:Describe*",
+                "secretsmanager:GetResourcePolicy",
+                "secretsmanager:List*",
+                "securityhub:BatchGetAutomationRules",
+                "securityhub:BatchGetSecurityControls",
+                "securityhub:Describe*",
+                "securityhub:GetConfigurationPolicy",
+                "securityhub:GetConfigurationPolicyAssociation",
+                "securityhub:GetEnabledStandards",
+                "securityhub:GetFindingAggregator",
+                "securityhub:GetFindings",
+                "securityhub:GetInsights",
+                "securityhub:List*",
+                "securitylake:GetSubscriber",
+                "securitylake:List*",
+                "servicecatalog:Describe*",
+                "servicecatalog:GetApplication",
+                "servicecatalog:GetAttributeGroup",
+                "servicecatalog:List*",
+                "servicequotas:Get*",
+                "servicequotas:List*",
+                "ses:Describe*",
+                "ses:GetAccount",
+                "ses:GetAddonInstance",
+                "ses:GetAddonSubscription",
+                "ses:GetArchive",
+                "ses:GetConfigurationSet",
+                "ses:GetConfigurationSetEventDestinations",
+                "ses:GetContactList",
+                "ses:GetDedicatedIpPool",
+                "ses:GetDedicatedIps",
+                "ses:GetEmailIdentity",
+                "ses:GetEmailTemplate",
+                "ses:GetIngressPoint",
+                "ses:GetRelay",
+                "ses:GetRuleSet",
+                "ses:GetTemplate",
+                "ses:GetTrafficPolicy",
+                "ses:List*",
+                "shield:Describe*",
+                "shield:List*",
+                "signer:GetSigningProfile",
+                "signer:List*",
+                "sns:GetDataProtectionPolicy",
+                "sns:GetSubscriptionAttributes",
+                "sns:GetTopicAttributes",
+                "sns:List*",
+                "sqs:GetQueueAttributes",
+                "sqs:GetQueueUrl",
+                "sqs:List*",
+                "ssm-contacts:GetContact",
+                "ssm-contacts:GetContactChannel",
+                "ssm-contacts:List*",
+                "ssm-incidents:GetReplicationSet",
+                "ssm-incidents:GetResponsePlan",
+                "ssm-incidents:List*",
+                "ssm-sap:GetApplication",
+                "ssm-sap:List*",
+                "ssm:Describe*",
+                "ssm:GetCommandInvocation",
+                "ssm:GetDefaultPatchBaseline",
+                "ssm:GetDocument",
+                "ssm:GetPatchBaseline",
+                "ssm:GetResourcePolicies",
+                "ssm:List*",
+                "sso:DescribeAccountAssignmentCreationStatus",
+                "sso:DescribePermissionSet",
+                "sso:GetInlinePolicyForPermissionSet",
+                "sso:GetManagedApplicationInstance",
+                "sso:GetPermissionsBoundaryForPermissionSet",
+                "sso:GetSharedSsoConfiguration",
+                "sso:ListAccountAssignments",
+                "sso:ListApplicationAssignments",
+                "sso:ListApplications",
+                "sso:ListCustomerManagedPolicyReferencesInPermissionSet",
+                "sso:ListInstances",
+                "sso:ListManagedPoliciesInPermissionSet",
+                "sso:ListPermissionSets",
+                "sso:ListTagsForResource",
+                "states:GetExecutionHistory",
+                "states:Describe*",
+                "states:List*",
+                "support:DescribeCases",
+                "synthetics:Describe*",
+                "synthetics:GetCanary",
+                "synthetics:GetCanaryRuns",
+                "synthetics:GetGroup",
+                "synthetics:List*",
+                "tag:GetResources",
+                "timestream:Describe*",
+                "timestream:List*",
+                "transfer:Describe*",
+                "transfer:List*",
+                "verifiedpermissions:GetIdentitySource",
+                "verifiedpermissions:GetPolicy",
+                "verifiedpermissions:GetPolicyStore",
+                "verifiedpermissions:GetPolicyTemplate",
+                "verifiedpermissions:GetSchema",
+                "verifiedpermissions:List*",
+                "vpc-lattice:GetAccessLogSubscription",
+                "vpc-lattice:GetAuthPolicy",
+                "vpc-lattice:GetDomainVerification",
+                "vpc-lattice:GetListener",
+                "vpc-lattice:GetResourceConfiguration",
+                "vpc-lattice:GetResourceGateway",
+                "vpc-lattice:GetResourcePolicy",
+                "vpc-lattice:GetRule",
+                "vpc-lattice:GetService",
+                "vpc-lattice:GetServiceNetwork",
+                "vpc-lattice:GetServiceNetworkResourceAssociation",
+                "vpc-lattice:GetServiceNetworkServiceAssociation",
+                "vpc-lattice:GetServiceNetworkVpcAssociation",
+                "vpc-lattice:GetTargetGroup",
+                "vpc-lattice:List*",
+                "wafv2:GetIPSet",
+                "wafv2:GetLoggingConfiguration",
+                "wafv2:GetRegexPatternSet",
+                "wafv2:GetRuleGroup",
+                "wafv2:GetSampledRequests",
+                "wafv2:GetWebACL",
+                "wafv2:GetWebACLForResource",
+                "wafv2:List*",
+                "wellarchitected:ListAgent*",
+                "wellarchitected:GetAgent*",
+                "wisdom:Get*",
+                "wisdom:List*",
+                "wisdom:Query*",
+                "wisdom:Retrieve",
+                "wisdom:Search*",
+                "workspaces-web:GetBrowserSettings",
+                "workspaces-web:GetIdentityProvider",
+                "workspaces-web:GetNetworkSettings",
+                "workspaces-web:GetPortal",
+                "workspaces-web:GetPortalServiceProviderMetadata",
+                "workspaces-web:GetTrustStore",
+                "workspaces-web:GetUserAccessLoggingSettings",
+                "workspaces-web:GetUserSettings",
+                "workspaces-web:List*",
+                "workspaces:Describe*",
+                "xray:BatchGetTraces",
+                "xray:GetGroup",
+                "xray:GetGroups",
+                "xray:GetSamplingRules",
+                "xray:GetServiceGraph",
+                "xray:GetTraceSummaries",
+                "xray:List*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AIOPSFinOpsAgentAccess",
+              "Effect": "Allow",
+              "Action": [
+                "finops-agent:CreateConversation",
+                "finops-agent:CreateTurn",
+                "finops-agent:GetTurn",
+                "finops-agent:CancelTurn"
+              ],
+              "Resource": "arn:aws:finops-agent:*:*:agentspace/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AIOPSAPIGatewayAccess",
+              "Effect": "Allow",
+              "Action": [
+                "apigateway:GET"
+              ],
+              "Resource": [
+                "arn:aws:apigateway:*::/restapis",
+                "arn:aws:apigateway:*::/restapis/*",
+                "arn:aws:apigateway:*::/restapis/*/deployments",
+                "arn:aws:apigateway:*::/restapis/*/deployments/*",
+                "arn:aws:apigateway:*::/restapis/*/resources/*/methods/*/integrations",
+                "arn:aws:apigateway:*::/restapis/*/resources/*/methods/*/integrations/*",
+                "arn:aws:apigateway:*::/restapis/*/stages",
+                "arn:aws:apigateway:*::/restapis/*/stages/*",
+                "arn:aws:apigateway:*::/apis",
+                "arn:aws:apigateway:*::/apis/*",
+                "arn:aws:apigateway:*::/apis/*/deployments",
+                "arn:aws:apigateway:*::/apis/*/deployments/*",
+                "arn:aws:apigateway:*::/apis/*/integrations",
+                "arn:aws:apigateway:*::/apis/*/integrations/*",
+                "arn:aws:apigateway:*::/apis/*/stages",
+                "arn:aws:apigateway:*::/apis/*/stages/*",
+                "arn:aws:apigateway:*::/domainnames",
+                "arn:aws:apigateway:*::/domainnames/*"
+              ]
+            },
+            {
+              "Sid": "AllowListBucketAWSLogs",
+              "Effect": "Allow",
+              "Action": "s3:ListBucket",
+              "Resource": "arn:aws:s3:::*",
+              "Condition": {
+                "StringLike": {
+                  "s3:prefix": [
+                    "AWSLogs/*",
+                    "*/AWSLogs/*"
+                  ]
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-03-26T03:42:09.000Z",
-    "lastUpdatedDate": "2026-11-14T00:07:09.000Z"
+    "lastUpdatedDate": "2026-11-30T20:27:07.000Z"
   },
   "AIDevOpsOperatorAppAccessPolicy": {
     "arn": "arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy",
@@ -1610206,8 +1612345,8 @@
   },
   "AIDevOpsAgentActionsPolicy": {
     "arn": "arn:aws:iam::aws:policy/AIDevOpsAgentActionsPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2026-06-23T22:27:27.000Z",
@@ -1610272,10 +1612411,100 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2026-06-23T22:27:27.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AIDevOpsElevatedAccess",
+              "Effect": "Allow",
+              "NotAction": [
+                "account:*",
+                "cognito-identity:*",
+                "iam:*",
+                "identitystore:*",
+                "organizations:*",
+                "ram:*",
+                "rolesanywhere:*",
+                "sso:*",
+                "sts:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AIDevOpsElevatedCarveBacks",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAccountInformation",
+                "account:GetGovCloudAccountInformation",
+                "account:GetPrimaryEmail",
+                "account:ListRegions",
+                "iam:ListRoles",
+                "organizations:DescribeEffectivePolicy",
+                "organizations:DescribeOrganization",
+                "sts:DecodeAuthorizationMessage"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AIDevOpsElevatedCreateInternetMonitorSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/internetmonitor.amazonaws.com/AWSServiceRoleForInternetMonitor",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "internetmonitor.amazonaws.com",
+                  "iam:AWSServiceName": "internetmonitor.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AIDevOpsElevatedCreateNetworkFlowMonitorSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": [
+                "arn:aws:iam::*:role/aws-service-role/networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor",
+                "arn:aws:iam::*:role/aws-service-role/topology.networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor_Topology"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "networkflowmonitor.amazonaws.com",
+                  "iam:AWSServiceName": [
+                    "networkflowmonitor.amazonaws.com",
+                    "topology.networkflowmonitor.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AIDevOpsElevatedCreateNetworkMonitorSLR",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/networkmonitor.amazonaws.com/AWSServiceRoleForNetworkMonitor",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "networkmonitor.amazonaws.com",
+                  "iam:AWSServiceName": "networkmonitor.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AIDevOpsElevatedGetNetworkObservabilitySLRs",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": [
+                "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor",
+                "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor_Topology"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-06-23T22:27:27.000Z",
-    "lastUpdatedDate": "2026-08-19T22:47:28.000Z"
+    "lastUpdatedDate": "2026-11-30T21:37:08.000Z"
   },
   "AmazonInspector2ThirdPartyServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonInspector2ThirdPartyServiceRolePolicy",
@@ -1633147,8 +1635376,8 @@
   },
   "AWSAgentRegistryServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSAgentRegistryServiceRolePolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2026-08-06T14:27:17.000Z",
@@ -1633271,10 +1635500,175 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2026-08-06T14:27:17.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowOrganizationsReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowSLRCreationForAWSConfig",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/config.amazonaws.com/AWSServiceRoleForConfig",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "config.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowConfigRecorderWrite",
+              "Effect": "Allow",
+              "Action": [
+                "config:DeleteServiceLinkedConfigurationRecorder",
+                "config:PutServiceLinkedConfigurationRecorder"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "config:ConfigurationRecorderServicePrincipal": [
+                    "agent-registry.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowConfigRecorderRead",
+              "Effect": "Allow",
+              "Action": [
+                "config:DescribeConfigurationRecorders",
+                "config:DescribeConfigurationRecorderStatus"
+              ],
+              "Resource": [
+                "arn:aws:config:*:*:configuration-recorder/AWSConfigurationRecorderForAgentRegistry*"
+              ]
+            },
+            {
+              "Sid": "AllowRegistryRecordReadWrite",
+              "Effect": "Allow",
+              "Action": [
+                "agent-registry:CreateRegistryRecord",
+                "agent-registry:DeleteRegistryRecord",
+                "agent-registry:GetRegistryRecord",
+                "agent-registry:ListRegistryRecords",
+                "agent-registry:UpdateRegistryRecord"
+              ],
+              "Resource": [
+                "arn:aws:agent-registry:*:*:registry/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowPublishCloudWatchMetrics",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricData"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "cloudwatch:namespace": [
+                    "AWS/AgentRegistry",
+                    "AWS/Usage"
+                  ],
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAgentRuntimeQuarantine",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:GetAgentRuntime",
+                "bedrock-agentcore:QuarantineAgentRuntime",
+                "bedrock-agentcore:UnquarantineAgentRuntime"
+              ],
+              "Resource": "arn:aws:bedrock-agentcore:*:*:runtime/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEksClusterList",
+              "Effect": "Allow",
+              "Action": [
+                "eks:ListClusters"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowEksPodIdentityAssociationList",
+              "Effect": "Allow",
+              "Action": [
+                "eks:ListPodIdentityAssociations"
+              ],
+              "Resource": [
+                "arn:aws:eks:*:*:cluster/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowEksPodIdentityAssociationDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "eks:DescribePodIdentityAssociation"
+              ],
+              "Resource": [
+                "arn:aws:eks:*:*:podidentityassociation/*/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowBedrockAgentCoreGatewayRead",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:GetGateway"
+              ],
+              "Resource": [
+                "arn:aws:bedrock-agentcore:*:*:gateway/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-08-06T14:27:17.000Z",
-    "lastUpdatedDate": "2026-08-21T16:57:22.000Z"
+    "lastUpdatedDate": "2026-12-01T12:47:07.000Z"
   },
   "AWSTransformLandingZoneAgentPolicy": {
     "arn": "arn:aws:iam::aws:policy/AWSTransformLandingZoneAgentPolicy",
