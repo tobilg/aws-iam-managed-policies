@@ -203662,8 +203662,8 @@
   },
   "AWSMarketplaceRead-only": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceRead-only",
-    "latestVersionId": "v15",
-    "versionsCount": 15,
+    "latestVersionId": "v16",
+    "versionsCount": 16,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:31.000Z",
@@ -204480,15 +204480,155 @@
             }
           ]
         }
+      },
+      "v16": {
+        "createdDate": "2015-02-06T18:40:31.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ViewSubscriptions",
+                "aws-marketplace:ListAgreementCharges",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListRoles",
+                "iam:ListInstanceProfiles",
+                "sns:GetTopicAttributes",
+                "sns:ListTopics"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListPrivateMarketplaceRequests",
+                "aws-marketplace:DescribePrivateMarketplaceRequests",
+                "aws-marketplace:GetAgreementPaymentRequest",
+                "aws-marketplace:ListAgreementPaymentRequests"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListPrivateListings"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetListing",
+                "aws-marketplace:GetProduct",
+                "aws-marketplace:GetOffer",
+                "aws-marketplace:GetOfferTerms",
+                "aws-marketplace:GetOfferSet",
+                "aws-marketplace:ListPurchaseOptions",
+                "aws-marketplace:ListFulfillmentOptions",
+                "aws-marketplace:SearchFacets",
+                "aws-marketplace:SearchListings",
+                "aws-marketplace:ListListingAttributes",
+                "aws-marketplace:GetPrincipalOffer",
+                "aws-marketplace:GetPrincipalOfferTerms"
+              ],
+              "Resource": [
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/principalOffer/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListAgreementCancellationRequests",
+                "aws-marketplace:GetAgreementCancellationRequest"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceAgreementRequestAndApprovalReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetAgreementRequest",
+                "aws-marketplace:GetAgreementRequestTerms",
+                "aws-marketplace:GetAgreementRequestApprovalPlans",
+                "aws-marketplace:GetAgreementApproval"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                },
+                "Null": {
+                  "aws-marketplace:AgreementType": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSMarketplaceAgreementRequestAndApprovalListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListAgreementRequests",
+                "aws-marketplace:ListAgreementApprovals"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceAgreementContactsReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetAgreementContacts"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                },
+                "Null": {
+                  "aws-marketplace:AgreementType": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSMarketplaceDeploymentConfigurationReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetDeploymentConfiguration"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:DeploymentConfiguration:catalogs/AWSMarketplace/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:31.000Z",
-    "lastUpdatedDate": "2026-12-04T19:27:07.000Z"
+    "lastUpdatedDate": "2026-12-15T22:27:07.000Z"
   },
   "AWSMarketplaceManageSubscriptions": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions",
-    "latestVersionId": "v11",
-    "versionsCount": 11,
+    "latestVersionId": "v12",
+    "versionsCount": 12,
     "versions": {
       "v1": {
         "createdDate": "2015-02-06T18:40:32.000Z",
@@ -205537,10 +205677,209 @@
             }
           ]
         }
+      },
+      "v12": {
+        "createdDate": "2015-02-06T18:40:32.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ViewSubscriptions",
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:Unsubscribe"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:CreatePrivateMarketplaceRequests",
+                "aws-marketplace:ListPrivateMarketplaceRequests",
+                "aws-marketplace:DescribePrivateMarketplaceRequests"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListPrivateListings"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetListing",
+                "aws-marketplace:GetProduct",
+                "aws-marketplace:GetOffer",
+                "aws-marketplace:GetOfferTerms",
+                "aws-marketplace:GetOfferSet",
+                "aws-marketplace:ListPurchaseOptions",
+                "aws-marketplace:ListFulfillmentOptions",
+                "aws-marketplace:SearchFacets",
+                "aws-marketplace:SearchListings",
+                "aws-marketplace:ListListingAttributes",
+                "aws-marketplace:GetPrincipalOffer",
+                "aws-marketplace:GetPrincipalOfferTerms"
+              ],
+              "Resource": [
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/principalOffer/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:UpdatePurchaseOrders",
+                "aws-marketplace:ListAgreementCharges",
+                "aws-marketplace:GetAgreementPaymentRequest",
+                "aws-marketplace:ListAgreementPaymentRequests",
+                "aws-marketplace:AcceptAgreementPaymentRequest",
+                "aws-marketplace:RejectAgreementPaymentRequest"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                },
+                "Null": {
+                  "aws-marketplace:AgreementType": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSMarketplaceAgreementRequestAndApprovalAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetAgreementRequest",
+                "aws-marketplace:AcceptAgreementRequest",
+                "aws-marketplace:CancelAgreementRequest",
+                "aws-marketplace:GetAgreementRequestTerms",
+                "aws-marketplace:StartAgreementApprovals",
+                "aws-marketplace:GetAgreementRequestApprovalPlans",
+                "aws-marketplace:GetAgreementApproval"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                },
+                "Null": {
+                  "aws-marketplace:AgreementType": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSMarketplaceAgreementRequestAndApprovalListAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListAgreementRequests",
+                "aws-marketplace:ListAgreementApprovals"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceAgreementContactsReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetAgreementContacts"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                },
+                "Null": {
+                  "aws-marketplace:AgreementType": "false"
+                }
+              }
+            },
+            {
+              "Sid": "AWSMarketplaceChangeSetReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:DescribeChangeSet",
+                "aws-marketplace:ListChangeSets"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/ChangeSet/*"
+            },
+            {
+              "Sid": "AWSMarketplaceTokenManagement",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:StartChangeSet"
+              ],
+              "Resource": [
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/AgentTokenContainer/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/ChangeSet/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "catalog:ChangeType": [
+                    "CreateAgentTokenContainer",
+                    "RequestExpressPrivateOffer",
+                    "ExpireToken"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AWSMarketplaceEntityReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListEntities",
+                "aws-marketplace:DescribeEntity"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSMarketplaceAgreementCancellationRequestAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListAgreementCancellationRequests",
+                "aws-marketplace:GetAgreementCancellationRequest",
+                "aws-marketplace:AcceptAgreementCancellationRequest",
+                "aws-marketplace:CancelAgreement",
+                "aws-marketplace:RejectAgreementCancellationRequest"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                },
+                "StringEquals": {
+                  "aws-marketplace:PartyType": "Acceptor"
+                }
+              }
+            },
+            {
+              "Sid": "AWSMarketplaceDeploymentConfigurationReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetDeploymentConfiguration"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:DeploymentConfiguration:catalogs/AWSMarketplace/*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2015-02-06T18:40:32.000Z",
-    "lastUpdatedDate": "2026-12-04T19:27:07.000Z"
+    "lastUpdatedDate": "2026-12-15T22:27:06.000Z"
   },
   "AmazonMobileAnalyticsFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonMobileAnalyticsFullAccess",
@@ -1086615,8 +1086954,8 @@
   },
   "AmazonLaunchWizardFullAccessV2": {
     "arn": "arn:aws:iam::aws:policy/AmazonLaunchWizardFullAccessV2",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2023-09-01T17:14:56.000Z",
@@ -1090157,10 +1090496,970 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2023-09-01T17:14:56.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AppInsightsActions0",
+              "Effect": "Allow",
+              "Action": "applicationinsights:*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ResourceGroupActions0",
+              "Effect": "Allow",
+              "Action": "resource-groups:List*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "Route53Actions0",
+              "Effect": "Allow",
+              "Action": [
+                "route53:ChangeResourceRecordSets",
+                "route53:GetChange",
+                "route53:ListResourceRecordSets",
+                "route53:ListHostedZones",
+                "route53:ListHostedZonesByName"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "S3Actions0",
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "KmsActions0",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListKeys",
+                "kms:ListAliases"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudWatchActions0",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:List*",
+                "cloudwatch:Get*",
+                "cloudwatch:Describe*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Ec2Actions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateInternetGateway",
+                "ec2:CreateNatGateway",
+                "ec2:CreateVpc",
+                "ec2:CreateKeyPair",
+                "ec2:CreateRoute",
+                "ec2:CreateRouteTable",
+                "ec2:CreateSubnet"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "Ec2Actions1",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AllocateAddress",
+                "ec2:AllocateHosts",
+                "ec2:AssignPrivateIpAddresses",
+                "ec2:AssociateAddress",
+                "ec2:CreateDhcpOptions",
+                "ec2:CreateEgressOnlyInternetGateway",
+                "ec2:ModifySubnetAttribute",
+                "ec2:ModifyVolumeAttribute",
+                "ec2:ModifyVpcAttribute",
+                "ec2:AssociateDhcpOptions",
+                "ec2:AssociateSubnetCidrBlock",
+                "ec2:AttachInternetGateway",
+                "ec2:AttachNetworkInterface",
+                "ec2:AttachVolume",
+                "ec2:DeleteDhcpOptions",
+                "ec2:DeleteInternetGateway",
+                "ec2:DeleteKeyPair",
+                "ec2:DeleteNatGateway",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DeleteVolume",
+                "ec2:DeleteVpc",
+                "ec2:DetachInternetGateway",
+                "ec2:DetachVolume",
+                "ec2:DeleteSnapshot",
+                "ec2:AssociateRouteTable",
+                "ec2:AssociateVpcCidrBlock",
+                "ec2:DeleteNetworkAcl",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:DeleteRoute",
+                "ec2:DeleteRouteTable",
+                "ec2:DeleteSubnet",
+                "ec2:DetachNetworkInterface",
+                "ec2:DisassociateAddress",
+                "ec2:DisassociateVpcCidrBlock",
+                "ec2:GetLaunchTemplateData",
+                "ec2:ModifyNetworkInterfaceAttribute",
+                "ec2:ModifyVolume",
+                "ec2:ReleaseAddress",
+                "ec2:ReplaceRoute",
+                "ec2:ReplaceRouteTableAssociation",
+                "ec2:DisassociateIamInstanceProfile",
+                "ec2:DisassociateRouteTable",
+                "ec2:DisassociateSubnetCidrBlock",
+                "ec2:ModifyInstancePlacement",
+                "elasticfilesystem:DeleteFileSystem",
+                "elasticfilesystem:DeleteMountTarget",
+                "ds:AddIpRoutes",
+                "ds:CreateComputer",
+                "ds:CreateMicrosoftAD",
+                "ds:DeleteDirectory",
+                "servicecatalog:AssociateProductWithPortfolio",
+                "cloudformation:GetTemplateSummary",
+                "sts:GetCallerIdentity"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2InstanceActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:GetConsoleOutput",
+                "ec2:GetPasswordData"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "StringLike": {
+                  "ec2:ResourceTag/aws:cloudformation:stack-id": "arn:aws:cloudformation:*:*:stack/LaunchWizard-*/*"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2RunInstancesActions0",
+              "Effect": "Allow",
+              "Action": "ec2:RunInstances",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:image/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:key-pair/*",
+                "arn:aws:ec2:*:*:placement-group/*",
+                "arn:aws:ec2:*:*:launch-template/*",
+                "arn:aws:ec2:*:*:capacity-reservation/*",
+                "arn:aws:resource-groups:*:*:group/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2SecurityGroupActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2TagActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:elastic-ip/*",
+                "arn:aws:ec2:*:*:route-table/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2VolumeActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2NetworkInterfaceActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2VpcEndpointActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc-endpoint/*",
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "CloudFormationActions0",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStack*",
+                "cloudformation:Get*",
+                "cloudformation:ListStacks",
+                "cloudformation:SignalResource",
+                "cloudformation:DeleteStack"
+              ],
+              "Resource": [
+                "arn:aws:cloudformation:*:*:stack/LaunchWizard*/*",
+                "arn:aws:cloudformation:*:*:stack/ApplicationInsights*/*"
+              ]
+            },
+            {
+              "Sid": "CloudFormationActions1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:List*",
+                "cloudformation:Describe*"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/LaunchWizard*/"
+            },
+            {
+              "Sid": "CloudFormationActions2",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:TagResource",
+                "cloudformation:UntagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": "LaunchWizard*"
+                }
+              }
+            },
+            {
+              "Sid": "IamActions0",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateInstanceProfile",
+                "iam:DeleteInstanceProfile",
+                "iam:RemoveRoleFromInstanceProfile",
+                "iam:AddRoleToInstanceProfile"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonEC2RoleForLaunchWizard*",
+                "arn:aws:iam::*:instance-profile/LaunchWizard*"
+              ]
+            },
+            {
+              "Sid": "IamActions1",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AmazonEC2RoleForLaunchWizard",
+                "arn:aws:iam::*:role/service-role/AmazonLambdaRoleForLaunchWizard",
+                "arn:aws:iam::*:instance-profile/LaunchWizard*"
+              ],
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "iam:PassedToService": [
+                    "lambda.amazonaws.com",
+                    "ec2.amazonaws.com",
+                    "ec2.amazonaws.com.cn",
+                    "ssm.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "IamActions2",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": [
+                    "autoscaling.amazonaws.com",
+                    "application-insights.amazonaws.com",
+                    "events.amazonaws.com",
+                    "autoscaling.amazonaws.com.cn",
+                    "events.amazonaws.com.cn"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "LaunchWizardActions0",
+              "Effect": "Allow",
+              "Action": "launchwizard:*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AutoScalingActions0",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:AttachInstances",
+                "autoscaling:CreateAutoScalingGroup",
+                "autoscaling:CreateLaunchConfiguration",
+                "autoscaling:DeleteAutoScalingGroup",
+                "autoscaling:DeleteLaunchConfiguration",
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:CreateOrUpdateTags",
+                "resource-groups:CreateGroup",
+                "resource-groups:DeleteGroup",
+                "sns:ListSubscriptionsByTopic",
+                "sns:Publish",
+                "ssm:DeleteDocument",
+                "ssm:DeleteParameter*",
+                "ssm:DescribeDocument*",
+                "ssm:GetDocument",
+                "ssm:PutParameter"
+              ],
+              "Resource": [
+                "arn:aws:resource-groups:*:*:group/LaunchWizard*",
+                "arn:aws:sns:*:*:*",
+                "arn:aws:autoscaling:*:*:autoScalingGroup:*:autoScalingGroupName/LaunchWizard*",
+                "arn:aws:autoscaling:*:*:launchConfiguration:*:launchConfigurationName/LaunchWizard*",
+                "arn:aws:ssm:*:*:parameter/LaunchWizard*",
+                "arn:aws:ssm:*:*:document/LaunchWizard*"
+              ]
+            },
+            {
+              "Sid": "SsmActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetDocument",
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*::document/AWS-RunShellScript"
+              ]
+            },
+            {
+              "Sid": "SsmActions1",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/aws:cloudformation:stack-id": "arn:aws:cloudformation:*:*:stack/LaunchWizard-*/*"
+                }
+              }
+            },
+            {
+              "Sid": "SsmActions2",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:AddTagsToResource",
+                "ssm:DescribeDocument",
+                "ssm:GetDocument",
+                "ssm:ListTagsForResource",
+                "ssm:RemoveTagsFromResource"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:parameter/LaunchWizard*",
+                "arn:aws:ssm:*:*:document/LaunchWizard*"
+              ]
+            },
+            {
+              "Sid": "SsmActions3",
+              "Effect": "Allow",
+              "Action": [
+                "autoscaling:Describe*",
+                "cloudformation:DescribeAccountLimits",
+                "cloudformation:DescribeStackDriftDetectionStatus",
+                "cloudformation:List*",
+                "cloudformation:ValidateTemplate",
+                "ds:Describe*",
+                "ds:ListAuthorizedApplications",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeNetworkInterfaceAttribute",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSecurityGroupRules",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcAttribute",
+                "ec2:DescribeImages",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumeStatus",
+                "ec2:DescribeVolumeAttribute",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeHosts",
+                "ec2:DescribeTags",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeFlowLogs",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:DescribeStaleSecurityGroups",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribePlacementGroups",
+                "ec2:DescribeCapacityReservations",
+                "ec2:GetGroupsForCapacityReservation",
+                "iam:GetRole",
+                "iam:GetRolePolicy",
+                "iam:GetUser",
+                "iam:GetPolicyVersion",
+                "iam:GetPolicy",
+                "iam:List*",
+                "resource-groups:Get*",
+                "resource-groups:List*",
+                "servicequotas:GetServiceQuota",
+                "servicequotas:ListServiceQuotas",
+                "sns:ListSubscriptions",
+                "sns:ListTopics",
+                "ssm:CreateDocument",
+                "ssm:DescribeAutomation*",
+                "ssm:DescribeInstanceInformation",
+                "ssm:DescribeParameters",
+                "ssm:GetAutomationExecution",
+                "ssm:GetCommandInvocation",
+                "ssm:GetParameter*",
+                "ssm:GetConnectionStatus",
+                "ssm:ListCommand*",
+                "ssm:ListDocument*",
+                "ssm:ListInstanceAssociations",
+                "ssm:SendAutomationSignal",
+                "tag:Get*",
+                "pricing:GetProducts"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SsmActions4",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:StartAutomationExecution",
+                "ssm:StopAutomationExecution"
+              ],
+              "Resource": "arn:aws:ssm:*:*:automation-definition/LaunchWizard-*:*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmActions6",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateOpsMetadata",
+                "ssm:DeleteOpsMetadata"
+              ],
+              "Resource": "arn:aws:ssm:*:*:opsmetadata/aws/ssm/LaunchWizard*"
+            },
+            {
+              "Sid": "SsmActions7",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateAssociation"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage",
+                "arn:aws:ssm:*:*:association/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SsmActions7b",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DeleteAssociation"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:association/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "SqsActions0",
+              "Effect": "Allow",
+              "Action": [
+                "sqs:TagQueue",
+                "sqs:GetQueueUrl",
+                "sqs:AddPermission",
+                "sqs:ListQueues",
+                "sqs:DeleteQueue",
+                "sqs:GetQueueAttributes",
+                "sqs:ListQueueTags",
+                "sqs:CreateQueue",
+                "sqs:SetQueueAttributes"
+              ],
+              "Resource": "arn:aws:sqs:*:*:LaunchWizard*"
+            },
+            {
+              "Sid": "CloudWatchActions1",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:PutMetricAlarm",
+                "iam:GetInstanceProfile",
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:DescribeAlarms"
+              ],
+              "Resource": [
+                "arn:aws:cloudwatch:*:*:alarm:LaunchWizard*",
+                "arn:aws:iam::*:instance-profile/LaunchWizard*"
+              ]
+            },
+            {
+              "Sid": "EfsActions0",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack",
+                "route53:ListHostedZones",
+                "ec2:CreateSecurityGroup",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeMountTargets",
+                "elasticfilesystem:DescribeMountTargetSecurityGroups",
+                "backup:ListBackupPlans"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "EfsCreateActions0",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:CreateFileSystem",
+                "elasticfilesystem:CreateMountTarget"
+              ],
+              "Resource": "arn:aws:elasticfilesystem:*:*:file-system/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "EfsActions1",
+              "Effect": "Allow",
+              "Action": [
+                "elasticfilesystem:UntagResource",
+                "elasticfilesystem:TagResource",
+                "elasticfilesystem:DeleteReplicationConfiguration",
+                "elasticfilesystem:DescribeReplicationConfigurations"
+              ],
+              "Resource": "arn:aws:elasticfilesystem:*:*:file-system/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "S3Actions1",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::launchwizard*",
+                "arn:aws:s3:::launchwizard*/*",
+                "arn:aws:s3:::aws-sap-data-provider/config.properties"
+              ]
+            },
+            {
+              "Sid": "ElbActions0",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "elasticloadbalancing:DescribeTags"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ElbActions1",
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:CreateLoadBalancer",
+                "elasticloadbalancing:DeleteLoadBalancer",
+                "elasticloadbalancing:ModifyLoadBalancerAttributes",
+                "elasticloadbalancing:CreateListener",
+                "elasticloadbalancing:DeleteListener",
+                "elasticloadbalancing:CreateTargetGroup",
+                "elasticloadbalancing:DeleteTargetGroup",
+                "elasticloadbalancing:ModifyTargetGroup",
+                "elasticloadbalancing:ModifyTargetGroupAttributes",
+                "elasticloadbalancing:RegisterTargets",
+                "elasticloadbalancing:DeregisterTargets",
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:RemoveTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2PlacementGroupActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreatePlacementGroup",
+                "ec2:DeletePlacementGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:placement-group/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "Ec2LaunchTemplateActions0",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplate",
+                "ec2:DeleteLaunchTemplate",
+                "ec2:ModifyLaunchTemplate"
+              ],
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "LambdaActions0",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:PutBucketVersioning",
+                "s3:DeleteBucket",
+                "lambda:CreateFunction",
+                "lambda:DeleteFunction",
+                "lambda:GetFunction",
+                "lambda:GetFunctionConfiguration",
+                "lambda:InvokeFunction",
+                "lambda:TagResource",
+                "lambda:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:LaunchWizard*",
+                "arn:aws:s3:::launchwizard*"
+              ]
+            },
+            {
+              "Sid": "DynamodbActions0",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:CreateTable",
+                "dynamodb:DescribeTable",
+                "dynamodb:DeleteTable",
+                "dynamodb:TagResource",
+                "dynamodb:UntagResource"
+              ],
+              "Resource": "arn:aws:dynamodb:*:*:table/LaunchWizard*"
+            },
+            {
+              "Sid": "SecretsManagerActions0",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:DeleteSecret",
+                "secretsmanager:TagResource",
+                "secretsmanager:UntagResource",
+                "secretsmanager:PutResourcePolicy",
+                "secretsmanager:DeleteResourcePolicy",
+                "secretsmanager:ListSecretVersionIds",
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "arn:aws:secretsmanager:*:*:secret:LaunchWizard*"
+            },
+            {
+              "Sid": "SecretsManagerActions1",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:GetRandomPassword",
+                "secretsmanager:ListSecrets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "SnsActions0",
+              "Effect": "Allow",
+              "Action": [
+                "sns:CreateTopic",
+                "sns:DeleteTopic",
+                "sns:Subscribe",
+                "sns:Unsubscribe"
+              ],
+              "Resource": "arn:aws:sns:*:*:LaunchWizard*"
+            },
+            {
+              "Sid": "FsxActions0",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:UntagResource",
+                "fsx:TagResource",
+                "fsx:DeleteFileSystem",
+                "fsx:ListTagsForResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/Name": "LaunchWizard*"
+                }
+              }
+            },
+            {
+              "Sid": "FsxSvmTagActions0",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:TagResource",
+                "fsx:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+                "arn:aws:fsx:*:*:volume/*/*"
+              ],
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/aws:cloudformation:stack-id": "arn:aws:cloudformation:*:*:stack/LaunchWizard-*/*"
+                }
+              }
+            },
+            {
+              "Sid": "FsxActions1",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:CreateFileSystem"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/Name": [
+                    "LaunchWizard*"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "FsxActions2",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:DescribeFileSystems"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ServiceCatalogActions0",
+              "Effect": "Allow",
+              "Action": [
+                "servicecatalog:CreatePortfolio",
+                "servicecatalog:DescribePortfolio",
+                "servicecatalog:CreateConstraint",
+                "servicecatalog:CreateProduct",
+                "servicecatalog:AssociatePrincipalWithPortfolio",
+                "servicecatalog:CreateProvisioningArtifact",
+                "servicecatalog:TagResource",
+                "servicecatalog:UntagResource"
+              ],
+              "Resource": [
+                "arn:aws:servicecatalog:*:*:*/*",
+                "arn:aws:catalog:*:*:*/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "LogsActions0",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:DeleteLogGroup",
+                "logs:DescribeLogStreams",
+                "logs:UntagResource",
+                "logs:TagResource",
+                "logs:CreateLogGroup",
+                "logs:DeleteLogStream",
+                "logs:PutLogEvents",
+                "logs:GetLogEvents",
+                "logs:GetLogDelivery",
+                "logs:GetLogGroupFields",
+                "logs:GetLogRecord",
+                "logs:ListLogDeliveries"
+              ],
+              "Resource": [
+                "arn:aws:logs:*:*:log-group:LaunchWizard*",
+                "arn:aws:logs:*:*:log-group:LaunchWizard*:log-stream:*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "LogsActions1",
+              "Effect": "Allow",
+              "Action": "logs:DescribeLogGroups",
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "FsxActions3",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:CreateStorageVirtualMachine",
+                "fsx:CreateVolume"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                },
+                "StringLike": {
+                  "aws:ResourceTag/aws:cloudformation:stack-id": "arn:aws:cloudformation:*:*:stack/LaunchWizard-*/*"
+                }
+              }
+            },
+            {
+              "Sid": "FsxActions4",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:DescribeStorageVirtualMachines",
+                "fsx:DescribeVolumes"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "FsxActions5",
+              "Effect": "Allow",
+              "Action": [
+                "fsx:DeleteStorageVirtualMachine",
+                "fsx:DeleteVolume"
+              ],
+              "Resource": [
+                "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+                "arn:aws:fsx:*:*:backup/*",
+                "arn:aws:fsx:*:*:volume/*/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "launchwizard.amazonaws.com"
+                },
+                "StringLike": {
+                  "aws:ResourceTag/aws:cloudformation:stack-id": "arn:aws:cloudformation:*:*:stack/LaunchWizard-*/*"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-09-01T17:14:56.000Z",
-    "lastUpdatedDate": "2026-11-23T20:37:07.000Z"
+    "lastUpdatedDate": "2026-12-15T18:07:07.000Z"
   },
   "AWSServiceRoleForCloudWatchMetrics_DbPerfInsightsServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForCloudWatchMetrics_DbPerfInsightsServiceRolePolicy",
@@ -1631165,8 +1632464,8 @@
   },
   "AWSMarketplaceDiscoveryFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSMarketplaceDiscoveryFullAccess",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2026-05-07T17:12:10.000Z",
@@ -1631226,10 +1632525,43 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2026-05-07T17:12:10.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetListing",
+                "aws-marketplace:GetProduct",
+                "aws-marketplace:GetOffer",
+                "aws-marketplace:GetOfferTerms",
+                "aws-marketplace:GetOfferSet",
+                "aws-marketplace:ListPurchaseOptions",
+                "aws-marketplace:ListFulfillmentOptions",
+                "aws-marketplace:SearchListings",
+                "aws-marketplace:SearchFacets",
+                "aws-marketplace:ListListingAttributes",
+                "aws-marketplace:GetPrincipalOffer",
+                "aws-marketplace:GetPrincipalOfferTerms"
+              ],
+              "Resource": [
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/principalOffer/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-05-07T17:12:10.000Z",
-    "lastUpdatedDate": "2026-12-04T18:27:07.000Z"
+    "lastUpdatedDate": "2026-12-15T21:07:07.000Z"
   },
   "CloudWatchAPIKeyAccess": {
     "arn": "arn:aws:iam::aws:policy/CloudWatchAPIKeyAccess",
@@ -1647143,8 +1648475,8 @@
   },
   "AWSManagedSettingsAdminAccess": {
     "arn": "arn:aws:iam::aws:policy/AWSManagedSettingsAdminAccess",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2026-07-22T01:27:25.000Z",
@@ -1651231,10 +1652563,478 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2026-07-22T01:27:25.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ActivateAdvancedUpdateAccountName",
+              "Effect": "Allow",
+              "Action": [
+                "account:PutAccountName"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AWSSettingsAccountAccess",
+              "Effect": "Allow",
+              "Action": [
+                "account:GetAccountInformation",
+                "account:GetContactInformation",
+                "account:CloseAccount",
+                "account:PutAccountName",
+                "account:PutContactInformation",
+                "account:StartPrimaryEmailUpdate",
+                "account:AcceptPrimaryEmailUpdate",
+                "account:GetPrimaryEmailUpdateStatus",
+                "account:SendPhoneNumberVerification",
+                "account:VerifyPhoneNumber",
+                "notifications:AssociateManagedNotificationAccountContact",
+                "notifications:DisassociateManagedNotificationAccountContact",
+                "notifications:ListManagedNotificationChannelAssociations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsBillingAccess",
+              "Effect": "Allow",
+              "Action": [
+                "billing:GetCredits",
+                "billing:GetSellerOfRecord",
+                "billing:RedeemCredits"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsCostExplorerAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ce:GetCostAndUsage",
+                "ce:GetCostForecast"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsBudgetsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "budgets:CreateBudgetAction",
+                "budgets:DeleteBudgetAction",
+                "budgets:DescribeBudgetActionsForAccount",
+                "budgets:DescribeBudgetActionsForBudget",
+                "budgets:ModifyBudget",
+                "budgets:ViewBudget",
+                "budgets:UpdateBudget",
+                "budgets:CreateBudget",
+                "budgets:DeleteBudget",
+                "budgets:DescribeBudgets",
+                "budgets:DescribeBudget",
+                "budgets:DescribeBudgetActionHistories",
+                "budgets:ExecuteBudgetAction"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsIAMPassRole",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": "arn:aws:iam::*:role/managed/AWSManagedBudgetsSpendLimitManagementRole",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "budgets.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AWSSettingsCustomerVerificationAccess",
+              "Effect": "Allow",
+              "Action": [
+                "customer-verification:CreateCustomerVerificationDetails",
+                "customer-verification:CreateUploadUrls",
+                "customer-verification:GetCustomerVerificationDetails",
+                "customer-verification:GetCustomerVerificationEligibility",
+                "customer-verification:UpdateCustomerVerificationDetails",
+                "customer-verification:GetInheritanceConfig",
+                "customer-verification:PutInheritanceConfig"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsFreeTierAccess",
+              "Effect": "Allow",
+              "Action": [
+                "freetier:GetAccountPlanState",
+                "freetier:UpgradeAccountPlan"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsIdentityStoreAccess",
+              "Effect": "Allow",
+              "Action": [
+                "identitystore:CreateGroup",
+                "identitystore:CreateGroupMembership",
+                "identitystore:CreateUser",
+                "identitystore:DeleteGroup",
+                "identitystore:DeleteGroupMembership",
+                "identitystore:DeleteUser",
+                "identitystore:DescribeGroup",
+                "identitystore:DescribeUser",
+                "identitystore:GetGroupId",
+                "identitystore:GetUserId",
+                "identitystore:ListGroupMemberships",
+                "identitystore:UpdateIdentityStore",
+                "identitystore:ListGroupMembershipsForMember",
+                "identitystore:ListGroups",
+                "identitystore:ListUsers",
+                "identitystore:ReserveUser",
+                "identitystore:UpdateGroup",
+                "identitystore:UpdateUser",
+                "sso-directory:DescribeUsers",
+                "sso-directory:SearchGroups",
+                "sso-directory:SearchUsers",
+                "builderid:CreateInvitation",
+                "builderid:DeleteInvitation",
+                "builderid:DisassociateCollaborator",
+                "builderid:ListInvitations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsInvoicingAccess",
+              "Effect": "Allow",
+              "Action": [
+                "invoicing:GetInvoicePDF"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsOrganizationsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:CloseAccount",
+                "organizations:CreatePolicy",
+                "organizations:DescribeEffectivePolicy",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "organizations:ListPolicies",
+                "organizations:ListPoliciesForTarget",
+                "organizations:ListRoots",
+                "organizations:CreateBuilderIdOwnedAccount",
+                "organizations:DescribeCreateAccountStatus",
+                "organizations:DescribeAccount",
+                "organizations:InviteAccountToOrganization"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsOrganizationsAiOptOutPolicyManagement",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:AttachPolicy",
+                "organizations:DetachPolicy",
+                "organizations:EnablePolicyType",
+                "organizations:DisablePolicyType"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "organizations:PolicyType": "AISERVICES_OPT_OUT_POLICY"
+                }
+              }
+            },
+            {
+              "Sid": "AWSSettingsPaymentsAccess",
+              "Effect": "Allow",
+              "Action": [
+                "payments:CreatePaymentInstrument",
+                "payments:GetPaymentInstrument",
+                "payments:GetPaymentStatus",
+                "payments:ListPaymentPreferences",
+                "payments:MakePayment",
+                "payments:UpdatePaymentInstrument",
+                "payments:UpdatePaymentPreferences",
+                "payments:TagResource",
+                "payments:UntagResource",
+                "payments:ListTagsForResource",
+                "payments:BatchGetPaymentProfiles",
+                "payments:AcceptTermsAndConditionsForProgramByAccountId",
+                "payments:CreatePaymentAttempt",
+                "payments:CreatePaymentProfile",
+                "payments:Get",
+                "payments:GetAcceptedTermsAndConditionsForProgramByAccountId",
+                "payments:GetEligibleCurrencies",
+                "payments:GetPaymentAttempt",
+                "payments:GetPaymentPreferences",
+                "payments:GetPreferredCurrency",
+                "payments:GetRecommendedTermsAndConditionsForProgram",
+                "payments:ListPaymentProfiles",
+                "payments:SearchFinancialRecords",
+                "payments:SetPreferredCurrency",
+                "payments:UpdatePaymentProfile",
+                "payments:GetAccountBalance",
+                "payments:GetDefaultPaymentProfile"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsSESAccess",
+              "Effect": "Allow",
+              "Action": [
+                "ses:SendEmail"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsSSOAccess",
+              "Effect": "Allow",
+              "Action": [
+                "sso:DeleteApplicationAssignment",
+                "sso:DescribeInstance",
+                "sso:GetApplicationAssignmentConfiguration",
+                "sso:ListApplicationAssignments",
+                "sso:CreateApplicationAssignment",
+                "sso:DescribeApplication",
+                "sso:ListApplications",
+                "sso:UpdateInstance"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsTaxAccess",
+              "Effect": "Allow",
+              "Action": [
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:GetTaxRegistration",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListTaxRegistrations",
+                "tax:PutTaxRegistration"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AWSSettingsSupportAccess",
+              "Effect": "Allow",
+              "Action": [
+                "support:CreateCase",
+                "support:DescribeServices",
+                "support:DescribeSeverityLevels",
+                "support:DescribeCases",
+                "support:AddCommunicationToCase",
+                "support:ResolveCase",
+                "supportplans:GetSupportPlan",
+                "supportplans:StartSupportPlanUpdate",
+                "supportplans:GetSupportPlanUpdateStatus"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ActivateAdvancedProvisioningAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:CreateBuilderIdOwnedAccount",
+                "organizations:DescribeCreateAccountStatus",
+                "organizations:ListAccounts",
+                "sso:ListInstances",
+                "identitystore:GetUserId",
+                "sso-directory:ListProvisioningTenants",
+                "account-access:ListApplications",
+                "account-access:CreateApplication",
+                "account-access:CreateEntitlement",
+                "signin:DeleteConsoleAuthorizationConfiguration",
+                "signin:DeleteResourcePermissionStatement",
+                "signin:ListResourcePermissionStatements"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ActivateAdvancedDelegatedAdminAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:RegisterDelegatedAdministrator",
+                "organizations:ListDelegatedAdministrators"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com",
+                  "organizations:ServicePrincipal": [
+                    "sso.amazonaws.com",
+                    "account-access.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ActivateAdvancedManagedRoleAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateRole",
+                "iam:AttachRolePolicy",
+                "iam:DeleteRole",
+                "iam:DetachRolePolicy",
+                "iam:DeleteRolePolicy"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/managed/*",
+                "arn:aws:iam::*:role/ManagedAccountAdmin",
+                "arn:aws:iam::*:role/AccountFullAccessRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ActivateAdvancedManagedRoleReadAccess",
+              "Effect": "Allow",
+              "Action": [
+                "iam:GetRole",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ActivateAdvancedMemberAccountAssume",
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Resource": "arn:aws:iam::*:role/managed/AWSManagedAdvancedFeaturesActivationRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ActivateAdvancedBudgetsAccess",
+              "Effect": "Allow",
+              "Action": "budgets:ModifyBudget",
+              "Resource": "arn:aws:budgets::*:budget/sla-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ActivateAdvancedSCPCleanupAccess",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:DeletePolicy",
+                "organizations:DetachPolicy",
+                "organizations:AttachPolicy",
+                "organizations:CreatePolicy",
+                "organizations:ListPolicies",
+                "organizations:ListRoots"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ActivateAdvancedServiceQuotasReadAccess",
+              "Effect": "Allow",
+              "Action": "servicequotas:GetServiceQuota",
+              "Resource": "arn:aws:servicequotas:*:*:organizations/L-E619E033",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "account.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAWSServiceAccessForCostOptimizationHub",
+              "Effect": "Allow",
+              "Action": [
+                "organizations:EnableAWSServiceAccess"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringLike": {
+                  "organizations:ServicePrincipal": [
+                    "cost-optimization-hub.bcm.amazonaws.com",
+                    "compute-optimizer.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowCreateServiceLinkedRoleForComputeOptimizerAutomation",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/aco-automation.amazonaws.com/AWSServiceRoleForComputeOptimizerAutomation",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "aco-automation.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowCreateServiceLinkedRoleForComputeOptimizer",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/compute-optimizer.amazonaws.com/AWSServiceRoleForComputeOptimizer",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "compute-optimizer.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowCreateServiceLinkedRoleForCostOptimizationHub",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/cost-optimization-hub.bcm.amazonaws.com/AWSServiceRoleForCostOptimizationHub",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "cost-optimization-hub.bcm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "GetAndUpdateEnrollmentStatusForACOCOH",
+              "Effect": "Allow",
+              "Action": [
+                "aco-automation:GetEnrollmentConfiguration",
+                "aco-automation:UpdateEnrollmentConfiguration",
+                "compute-optimizer:GetEnrollmentStatus",
+                "compute-optimizer:UpdateEnrollmentStatus",
+                "cost-optimization-hub:ListEnrollmentStatuses",
+                "cost-optimization-hub:UpdateEnrollmentStatus"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-07-22T01:27:25.000Z",
-    "lastUpdatedDate": "2026-11-18T18:57:08.000Z"
+    "lastUpdatedDate": "2026-12-15T20:27:07.000Z"
   },
   "AmazonODBFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonODBFullAccess",
@@ -1677566,8 +1679366,8 @@
   },
   "AIDevOpsChannelAccessPolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/AIDevOpsChannelAccessPolicy",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2026-08-26T21:07:07.000Z",
@@ -1677654,10 +1679454,93 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2026-08-26T21:07:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowChatActions",
+              "Effect": "Allow",
+              "Action": [
+                "aidevops:CreateChat",
+                "aidevops:SendMessage"
+              ],
+              "Resource": "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAgentSpaceActions",
+              "Effect": "Allow",
+              "Action": [
+                "aidevops:CreateAsset",
+                "aidevops:UpdateAsset",
+                "aidevops:DeleteAsset",
+                "aidevops:CreateAssetFile",
+                "aidevops:UpdateAssetFile",
+                "aidevops:DeleteAssetFile",
+                "aidevops:GetAsset",
+                "aidevops:GetAssetContent",
+                "aidevops:GetAssetFile",
+                "aidevops:ListAssets",
+                "aidevops:ListAssetFiles",
+                "aidevops:CreateBacklogTask",
+                "aidevops:UpdateBacklogTask",
+                "aidevops:UpdateRecommendation",
+                "aidevops:CreateTrigger",
+                "aidevops:UpdateTrigger",
+                "aidevops:DeleteTrigger",
+                "aidevops:GetBacklogTask",
+                "aidevops:ListBacklogTasks",
+                "aidevops:GetRecommendation",
+                "aidevops:ListRecommendations",
+                "aidevops:ListTriggers",
+                "aidevops:ListGoals",
+                "aidevops:ListExecutions",
+                "aidevops:ListJournalRecords",
+                "aidevops:GetAssociation",
+                "aidevops:ListAssociations",
+                "aidevops:GetAgentSpace"
+              ],
+              "Resource": [
+                "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
+                "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSupportCaseActions",
+              "Effect": "Allow",
+              "Action": [
+                "support:CreateCase",
+                "support:DescribeCases",
+                "support:DescribeSupportedLanguages"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "Null": {
+                  "aws:PrincipalTag/AgentSpaceId": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-08-26T21:07:07.000Z",
-    "lastUpdatedDate": "2026-10-26T22:17:07.000Z"
+    "lastUpdatedDate": "2026-12-15T21:17:07.000Z"
   },
   "AssuranceServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AssuranceServiceRolePolicy",
@@ -1696390,8 +1698273,8 @@
   },
   "AWSCompromisedKeyQuarantineV4": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV4",
-    "latestVersionId": "v2",
-    "versionsCount": 2,
+    "latestVersionId": "v3",
+    "versionsCount": 3,
     "versions": {
       "v1": {
         "createdDate": "2026-11-06T00:37:07.000Z",
@@ -1696866,10 +1698749,268 @@
             }
           ]
         }
+      },
+      "v3": {
+        "createdDate": "2026-11-06T00:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "cloudtrail:LookupEvents",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:CreateReservedInstancesListing",
+                "iam:AddUserToGroup",
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreatePolicyVersion",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PassRole",
+                "iam:PutGroupPolicy",
+                "iam:PutRolePolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:SetDefaultPolicyVersion",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:UpdateLoginProfile",
+                "iam:UpdateUser",
+                "iam:DeleteRole",
+                "iam:DeleteAccessKey",
+                "iam:ListUsers",
+                "iam:UpdateServiceSpecificCredential",
+                "lambda:AddLayerVersionPermission",
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:GetPolicy",
+                "lambda:ListTags",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lambda:GetEventSourceMapping",
+                "lightsail:Create*",
+                "lightsail:Delete*",
+                "lightsail:DownloadDefaultKeyPair",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:Start*",
+                "lightsail:Update*",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "organizations:LeaveOrganization",
+                "organizations:AcceptHandshake",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketAcl",
+                "s3:PutBucketOwnershipControls",
+                "s3:DeleteBucketPolicy",
+                "s3:ObjectOwnerOverrideToBucketOwner",
+                "s3:PutAccountPublicAccessBlock",
+                "s3:PutBucketPolicy",
+                "s3:ListAllMyBuckets",
+                "s3:CreateBucket",
+                "s3:PutBucketCors",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "s3:PutEncryptionConfiguration",
+                "savingsplans:CreateSavingsPlan",
+                "ecs:CreateService",
+                "ecs:CreateCluster",
+                "ecs:RegisterTaskDefinition",
+                "ecr:GetAuthorizationToken",
+                "bedrock:CreateModelInvocationJob",
+                "bedrock:InvokeModelWithResponseStream",
+                "bedrock:CreateFoundationModelAgreement",
+                "bedrock:PutFoundationModelEntitlement",
+                "bedrock:InvokeModel",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateProcessingJob",
+                "sts:GetSessionToken",
+                "sts:GetFederationToken",
+                "amplify:CreateDeployment",
+                "amplify:CreateBackendEnvironment",
+                "codebuild:CreateProject",
+                "glue:CreateJob",
+                "sns:GetSMSAttributes",
+                "mediapackagev2:CreateChannel",
+                "logs:PutLogEvents",
+                "xray:CallWithBearerToken",
+                "ssm:SendCommand",
+                "ssm:StartSession",
+                "autoscaling:CreateAutoScalingGroup",
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:SetDesiredCapacity",
+                "secretsmanager:GetSecretValue",
+                "ssm:GetParameter*",
+                "kms:CreateKey",
+                "kms:CreateAlias",
+                "kms:CreateCustomKeyStore",
+                "kms:Enable*",
+                "kms:Put*",
+                "kms:Update*",
+                "kms:Revoke*",
+                "kms:Disable*",
+                "kms:Delete*",
+                "kms:TagResource",
+                "kms:UntagResource",
+                "kms:Replicate*",
+                "kms:Connect*",
+                "kms:Cancel*",
+                "kms:Retire*",
+                "kms:Schedule*",
+                "kms:Rotate*",
+                "dynamodb:CreateTable",
+                "lambda:InvokeFunction",
+                "ses:Send*",
+                "ses:Create*",
+                "ses:Get*",
+                "ses:List*",
+                "ses:Delete*",
+                "ses:Put*",
+                "ses:Update*",
+                "ses:TagResource",
+                "ses:UntagResource",
+                "ses:Set*",
+                "ses:Describe*",
+                "sns:Publish",
+                "cloudtrail:StopLogging",
+                "cloudtrail:DeleteTrail",
+                "s3:PutBucketVersioning",
+                "s3:PutBucketObjectLockConfiguration",
+                "s3:PutObjectRetention",
+                "s3:PutObjectLegalHold",
+                "backup:DeleteRecoveryPoint",
+                "backup:DeleteBackupVault",
+                "rds:DeleteDBSnapshot",
+                "cloudformation:DeleteStack",
+                "iam:CreateServiceSpecificCredential",
+                "iam:ResetServiceSpecificCredential",
+                "sts:AssumeRole",
+                "ecs:RunTask",
+                "ecs:UpdateService",
+                "apprunner:CreateService",
+                "apprunner:UpdateService",
+                "apprunner:StartDeployment",
+                "apprunner:ResumeService",
+                "apprunner:TagResource",
+                "apprunner:UntagResource",
+                "sagemaker:CreateTrainingJob",
+                "sagemaker:CreateEndpoint",
+                "bedrock-mantle:Create*",
+                "bedrock-mantle:Delete*",
+                "bedrock-mantle:Update*",
+                "bedrock-mantle:Put*",
+                "bedrock-mantle:Cancel*",
+                "bedrock-mantle:Associate*",
+                "bedrock-mantle:Disassociate*",
+                "bedrock-mantle:ArchiveProject",
+                "bedrock-mantle:TagResource",
+                "bedrock-mantle:UntagResource",
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:AcceptAgreementApprovalRequest",
+                "apprunner:DeleteService",
+                "ecs:ExecuteCommand",
+                "ecs:StartTask",
+                "ecs:CreateTaskSet",
+                "ecs:UpdateTaskSet",
+                "ecs:UpdateServicePrimaryTaskSet",
+                "ecs:CreateExpressGatewayService",
+                "ecs:UpdateExpressGatewayService",
+                "ecs:RegisterDaemonTaskDefinition",
+                "ecs:CreateDaemon",
+                "ecs:UpdateDaemon",
+                "application-autoscaling:RegisterScalableTarget",
+                "application-autoscaling:PutScalingPolicy",
+                "sagemaker:CreateNotebookInstance",
+                "sagemaker:CreateTransformJob",
+                "autoscaling:DeleteAutoScalingGroup",
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:ModifyLaunchTemplate",
+                "sagemaker:CreateCluster",
+                "secretsmanager:PutResourcePolicy",
+                "sagemaker:CreateHyperParameterTuningJob",
+                "sagemaker:CreateCompilationJob",
+                "sagemaker:CreateOptimizationJob",
+                "sagemaker:CreateApp",
+                "sagemaker:CreateMlflowTrackingServer",
+                "sagemaker:CreatePartnerApp",
+                "sagemaker:CreateJob",
+                "ssm:ResumeSession",
+                "lambda:InvokeFunctionUrl",
+                "lambda:InvokeAsync",
+                "ssm:PutParameter",
+                "ssm:DescribeParameters",
+                "ssm:DeleteParameter",
+                "ssm:DeleteParameters",
+                "ssm:PutResourcePolicy",
+                "secretsmanager:TagResource",
+                "secretsmanager:UntagResource",
+                "bedrock-mantle:CallWithBearerToken",
+                "bedrock:CallWithBearerToken",
+                "lambda:CreateFunctionUrlConfig",
+                "lambda:UpdateFunctionUrlConfig",
+                "lambda:CreateEventSourceMapping",
+                "lambda:UpdateEventSourceMapping",
+                "lambda:InvokeWebFunctionEndpoint",
+                "lambda:CreateWebFunction",
+                "lambda:CreateWebFunctionRevision",
+                "lambda:CreateWebFunctionEndpoint",
+                "lambda:UpdateWebFunctionEndpoint",
+                "aws-marketplace:AcceptAgreementPaymentRequest",
+                "aws-marketplace:UpdatePurchaseOrders",
+                "aws-marketplace:CancelAgreement",
+                "aws-marketplace:Unsubscribe",
+                "aws-marketplace:AcceptAgreementCancellationRequest",
+                "aws-marketplace:RejectAgreementPaymentRequest",
+                "aws-marketplace:RejectAgreementCancellationRequest",
+                "aws-external-anthropic:CreateInference",
+                "aws-external-anthropic:CreateBatchInference",
+                "aws-external-anthropic:CallWithBearerToken",
+                "aws-external-anthropic:AssumeConsole",
+                "bedrock-agentcore:InvokeHarness",
+                "bedrock:InvokeAgent",
+                "bedrock:InvokeFlow",
+                "bedrock:StartFlowExecution",
+                "bedrock:RetrieveAndGenerate"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "kms:ViaService": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-11-06T00:37:07.000Z",
-    "lastUpdatedDate": "2026-11-09T22:27:07.000Z"
+    "lastUpdatedDate": "2026-12-15T18:07:08.000Z"
   },
   "AWSCODAPermissionsBoundary": {
     "arn": "arn:aws:iam::aws:policy/AWSCODAPermissionsBoundary",
@@ -1703863,5 +1706004,319 @@
     },
     "createdDate": "2026-12-09T18:07:07.000Z",
     "lastUpdatedDate": "2026-12-09T18:07:07.000Z"
+  },
+  "AWSMarketplaceStorefrontBuyerServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMarketplaceStorefrontBuyerServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2026-12-15T19:07:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "BuyerAgreementRead",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:DescribeAgreement",
+                "aws-marketplace:GetAgreementTerms",
+                "aws-marketplace:SearchAgreements"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws-marketplace:PartyType": "Acceptor"
+                }
+              }
+            },
+            {
+              "Sid": "BuyerAgreementWrite",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:CreateAgreementRequest",
+                "aws-marketplace:AcceptAgreementRequest",
+                "aws-marketplace:UpdatePurchaseOrders",
+                "aws-marketplace:GetAgreementRequest",
+                "aws-marketplace:GetAgreementRequestApprovalPlans",
+                "aws-marketplace:StartAgreementApprovals",
+                "aws-marketplace:GetAgreementApproval"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws-marketplace:AgreementType": [
+                    "PurchaseAgreement"
+                  ]
+                },
+                "Null": {
+                  "aws-marketplace:AgreementType": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BuyerManagedRuleWrite",
+              "Effect": "Allow",
+              "Action": [
+                "events:PutRule",
+                "events:PutTargets",
+                "events:RemoveTargets",
+                "events:DeleteRule"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerAgreementEvents",
+                "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerDiscoveryEvents",
+                "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerPrivateMarketplaceEvents"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "events:creatorAccount": "${aws:PrincipalAccount}",
+                  "events:ManagedBy": "storefront.marketplace.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "BuyerManagedRuleRead",
+              "Effect": "Allow",
+              "Action": [
+                "events:DescribeRule",
+                "events:ListTargetsByRule"
+              ],
+              "Resource": [
+                "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerAgreementEvents",
+                "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerDiscoveryEvents",
+                "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerPrivateMarketplaceEvents"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "events:creatorAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BuyerDiscoveryRead",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:GetProduct",
+                "aws-marketplace:GetOffer",
+                "aws-marketplace:GetOfferTerms",
+                "aws-marketplace:GetOfferSet",
+                "aws-marketplace:ListPurchaseOptions"
+              ],
+              "Resource": [
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
+                "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*"
+              ]
+            },
+            {
+              "Sid": "PrivateMarketplaceEntityList",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:ListEntities"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "PrivateMarketplaceChangeSetRead",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:DescribeChangeSet"
+              ],
+              "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/ChangeSet/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "PrivateMarketplaceEntityRead",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:DescribeEntity"
+              ],
+              "Resource": [
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/Experience/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/Audience/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/BrandingSettings/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/ProcurementPolicy/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "PrivateMarketplaceOrgSharedEntityRead",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:DescribeEntity"
+              ],
+              "Resource": [
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/Experience/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/Audience/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/BrandingSettings/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/ProcurementPolicy/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceOrgID": "${aws:PrincipalOrgID}"
+                }
+              }
+            },
+            {
+              "Sid": "PrivateMarketplaceChangeSetWrite",
+              "Effect": "Allow",
+              "Action": "aws-marketplace:StartChangeSet",
+              "Resource": [
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/Experience/*",
+                "arn:aws:aws-marketplace:*:*:AWSMarketplace/ChangeSet/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "catalog:ChangeType": [
+                    "CreateExperience",
+                    "UpdateExperience",
+                    "RestrictExperience",
+                    "ReviveExperience",
+                    "AssociateAudience",
+                    "DisassociateAudience",
+                    "AllowProductProcurement",
+                    "DenyProductProcurement",
+                    "CreateProcurementPolicy",
+                    "UpdateProcurementPolicy",
+                    "CreateBrandingSettings",
+                    "UpdateBrandingSettings"
+                  ],
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BillingConnectorExportCreate",
+              "Effect": "Allow",
+              "Action": "bcm-data-exports:CreateExport",
+              "Resource": [
+                "arn:aws:bcm-data-exports:*:*:export/*",
+                "arn:aws:bcm-data-exports:*:*:table/COST_AND_USAGE_REPORT",
+                "arn:aws:billing::*:billingview/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BillingConnectorExportUpdate",
+              "Effect": "Allow",
+              "Action": "bcm-data-exports:UpdateExport",
+              "Resource": [
+                "arn:aws:bcm-data-exports:*:*:export/awsmarketplacestorefront-cur*",
+                "arn:aws:bcm-data-exports:*:*:table/COST_AND_USAGE_REPORT",
+                "arn:aws:billing::*:billingview/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BillingConnectorExportReadDelete",
+              "Effect": "Allow",
+              "Action": [
+                "bcm-data-exports:GetExport",
+                "bcm-data-exports:DeleteExport"
+              ],
+              "Resource": "arn:aws:bcm-data-exports:*:*:export/awsmarketplacestorefront-cur*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BillingConnectorExportTableRead",
+              "Effect": "Allow",
+              "Action": "bcm-data-exports:GetTable",
+              "Resource": "arn:aws:bcm-data-exports:*:*:table/COST_AND_USAGE_REPORT",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BillingConnectorSameAccount",
+              "Effect": "Allow",
+              "Action": [
+                "cur:PutReportDefinition",
+                "ce:GetCostAndUsage",
+                "organizations:DescribeOrganization",
+                "organizations:ListAccounts",
+                "ecs:ListClusters",
+                "ecs:ListTasks",
+                "eks:ListClusters",
+                "ecs:DescribeTaskDefinition",
+                "bcm-data-exports:ListExports",
+                "ce:ListCostAllocationTags",
+                "ec2:DescribeInstances",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeSnapshots"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BillingConnectorECSInventoryRead",
+              "Effect": "Allow",
+              "Action": [
+                "ecs:DescribeTasks",
+                "ecs:DescribeContainerInstances"
+              ],
+              "Resource": [
+                "arn:aws:ecs:*:*:task/*",
+                "arn:aws:ecs:*:*:container-instance/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BillingConnectorEKSAddonRead",
+              "Effect": "Allow",
+              "Action": [
+                "eks:ListAddons",
+                "eks:DescribeAddon"
+              ],
+              "Resource": [
+                "arn:aws:eks:*:*:cluster/*",
+                "arn:aws:eks:*:*:addon/*/*/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2026-12-15T19:07:08.000Z",
+    "lastUpdatedDate": "2026-12-15T19:07:08.000Z"
   }
 }
