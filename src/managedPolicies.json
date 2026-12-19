@@ -353720,8 +353720,8 @@
   },
   "AmazonSageMakerFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess",
-    "latestVersionId": "v29",
-    "versionsCount": 29,
+    "latestVersionId": "v30",
+    "versionsCount": 30,
     "versions": {
       "v2": {
         "createdDate": "2018-01-08T22:18:43.000Z",
@@ -364126,10 +364126,757 @@
             }
           ]
         }
+      },
+      "v30": {
+        "createdDate": "2017-11-29T13:07:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAllNonAdminSageMakerActions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:*",
+                "sagemaker-geospatial:*"
+              ],
+              "NotResource": [
+                "arn:aws:sagemaker:*:*:domain/*",
+                "arn:aws:sagemaker:*:*:user-profile/*",
+                "arn:aws:sagemaker:*:*:app/*",
+                "arn:aws:sagemaker:*:*:space/*",
+                "arn:aws:sagemaker:*:*:partner-app/*",
+                "arn:aws:sagemaker:*:*:flow-definition/*",
+                "arn:aws:sagemaker:*:*:training-plan/*",
+                "arn:aws:sagemaker:*:*:reserved-capacity/*"
+              ]
+            },
+            {
+              "Sid": "AllowAddTagsForSpace",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:AddTags"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:space/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "sagemaker:TaggingAction": "CreateSpace"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAddTagsForApp",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:AddTags"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:app/*"
+              ]
+            },
+            {
+              "Sid": "AllowUseOfTrainingPlanResources",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateTrainingJob",
+                "sagemaker:CreateCluster",
+                "sagemaker:UpdateCluster",
+                "sagemaker:DescribeTrainingPlan"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:training-plan/*",
+                "arn:aws:sagemaker:*:*:reserved-capacity/*"
+              ]
+            },
+            {
+              "Sid": "AllowStudioActions",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreatePresignedDomainUrl",
+                "sagemaker:DescribeDomain",
+                "sagemaker:ListDomains",
+                "sagemaker:DescribeUserProfile",
+                "sagemaker:ListUserProfiles",
+                "sagemaker:DescribeSpace",
+                "sagemaker:ListSpaces",
+                "sagemaker:DescribeApp",
+                "sagemaker:ListApps"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowAppActionsForUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateApp",
+                "sagemaker:DeleteApp"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:app/*/*/*/*",
+              "Condition": {
+                "Null": {
+                  "sagemaker:OwnerUserProfileArn": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAppActionsForSharedSpaces",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateApp",
+                "sagemaker:DeleteApp"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:app/${sagemaker:DomainId}/*/*/*",
+              "Condition": {
+                "StringEquals": {
+                  "sagemaker:SpaceSharingType": [
+                    "Shared"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowMutatingActionsOnSharedSpacesWithoutOwner",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateSpace",
+                "sagemaker:UpdateSpace",
+                "sagemaker:DeleteSpace"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:space/${sagemaker:DomainId}/*",
+              "Condition": {
+                "Null": {
+                  "sagemaker:OwnerUserProfileArn": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RestrictMutatingActionsOnSpacesToOwnerUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateSpace",
+                "sagemaker:UpdateSpace",
+                "sagemaker:DeleteSpace"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:space/${sagemaker:DomainId}/*",
+              "Condition": {
+                "ArnLike": {
+                  "sagemaker:OwnerUserProfileArn": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}"
+                },
+                "StringEquals": {
+                  "sagemaker:SpaceSharingType": [
+                    "Private",
+                    "Shared"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "RestrictMutatingActionsOnPrivateSpaceAppsToOwnerUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateApp",
+                "sagemaker:DeleteApp"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:app/${sagemaker:DomainId}/*/*/*",
+              "Condition": {
+                "ArnLike": {
+                  "sagemaker:OwnerUserProfileArn": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}"
+                },
+                "StringEquals": {
+                  "sagemaker:SpaceSharingType": [
+                    "Private"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowFlowDefinitionActions",
+              "Effect": "Allow",
+              "Action": "sagemaker:*",
+              "Resource": [
+                "arn:aws:sagemaker:*:*:flow-definition/*"
+              ],
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "sagemaker:WorkteamType": [
+                    "private-crowd",
+                    "vendor-crowd"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowAWSServiceActions",
+              "Effect": "Allow",
+              "Action": [
+                "application-autoscaling:DeleteScalingPolicy",
+                "application-autoscaling:DeleteScheduledAction",
+                "application-autoscaling:DeregisterScalableTarget",
+                "application-autoscaling:DescribeScalableTargets",
+                "application-autoscaling:DescribeScalingActivities",
+                "application-autoscaling:DescribeScalingPolicies",
+                "application-autoscaling:DescribeScheduledActions",
+                "application-autoscaling:PutScalingPolicy",
+                "application-autoscaling:PutScheduledAction",
+                "application-autoscaling:RegisterScalableTarget",
+                "aws-marketplace:ViewSubscriptions",
+                "cloudformation:GetTemplateSummary",
+                "cloudwatch:DeleteAlarms",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:PutMetricData",
+                "codecommit:BatchGetRepositories",
+                "codecommit:CreateRepository",
+                "codecommit:GetRepository",
+                "codecommit:List*",
+                "cognito-idp:AdminAddUserToGroup",
+                "cognito-idp:AdminCreateUser",
+                "cognito-idp:AdminDeleteUser",
+                "cognito-idp:AdminDisableUser",
+                "cognito-idp:AdminEnableUser",
+                "cognito-idp:AdminRemoveUserFromGroup",
+                "cognito-idp:CreateGroup",
+                "cognito-idp:CreateUserPool",
+                "cognito-idp:CreateUserPoolClient",
+                "cognito-idp:CreateUserPoolDomain",
+                "cognito-idp:DescribeUserPool",
+                "cognito-idp:DescribeUserPoolClient",
+                "cognito-idp:List*",
+                "cognito-idp:UpdateUserPool",
+                "cognito-idp:UpdateUserPoolClient",
+                "ec2:CreateNetworkInterface",
+                "ec2:CreateNetworkInterfacePermission",
+                "ec2:CreateVpcEndpoint",
+                "ec2:DeleteNetworkInterface",
+                "ec2:DeleteNetworkInterfacePermission",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcs",
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:BatchGetImage",
+                "ecr:CreateRepository",
+                "ecr:Describe*",
+                "ecr:GetAuthorizationToken",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:StartImageScan",
+                "elastic-inference:Connect",
+                "elasticfilesystem:DescribeFileSystems",
+                "elasticfilesystem:DescribeMountTargets",
+                "fsx:DescribeFileSystems",
+                "glue:CreateJob",
+                "glue:DeleteJob",
+                "glue:GetJob*",
+                "glue:GetTable*",
+                "glue:GetWorkflowRun",
+                "glue:ResetJobBookmark",
+                "glue:StartJobRun",
+                "glue:StartWorkflowRun",
+                "glue:UpdateJob",
+                "groundtruthlabeling:*",
+                "iam:ListRoles",
+                "kms:DescribeKey",
+                "kms:ListAliases",
+                "lambda:ListFunctions",
+                "logs:CreateLogDelivery",
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:DeleteLogDelivery",
+                "logs:Describe*",
+                "logs:GetLogDelivery",
+                "logs:GetLogEvents",
+                "logs:ListLogDeliveries",
+                "logs:PutLogEvents",
+                "logs:PutResourcePolicy",
+                "logs:UpdateLogDelivery",
+                "robomaker:CreateSimulationApplication",
+                "robomaker:DescribeSimulationApplication",
+                "robomaker:DeleteSimulationApplication",
+                "robomaker:CreateSimulationJob",
+                "robomaker:DescribeSimulationJob",
+                "robomaker:CancelSimulationJob",
+                "secretsmanager:ListSecrets",
+                "servicecatalog:Describe*",
+                "servicecatalog:List*",
+                "servicecatalog:ScanProvisionedProducts",
+                "servicecatalog:SearchProducts",
+                "servicecatalog:SearchProvisionedProducts",
+                "sns:ListTopics",
+                "tag:GetResources"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowECRActions",
+              "Effect": "Allow",
+              "Action": [
+                "ecr:SetRepositoryPolicy",
+                "ecr:CompleteLayerUpload",
+                "ecr:BatchDeleteImage",
+                "ecr:UploadLayerPart",
+                "ecr:DeleteRepositoryPolicy",
+                "ecr:InitiateLayerUpload",
+                "ecr:DeleteRepository",
+                "ecr:PutImage"
+              ],
+              "Resource": [
+                "arn:aws:ecr:*:*:repository/*sagemaker*"
+              ]
+            },
+            {
+              "Sid": "AllowCodeCommitActions",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:GitPull",
+                "codecommit:GitPush"
+              ],
+              "Resource": [
+                "arn:aws:codecommit:*:*:*sagemaker*",
+                "arn:aws:codecommit:*:*:*SageMaker*",
+                "arn:aws:codecommit:*:*:*Sagemaker*"
+              ]
+            },
+            {
+              "Sid": "AllowCodeBuildActions",
+              "Effect": "Allow",
+              "Action": [
+                "codebuild:BatchGetBuilds",
+                "codebuild:StartBuild"
+              ],
+              "Resource": [
+                "arn:aws:codebuild:*:*:project/sagemaker*",
+                "arn:aws:codebuild:*:*:build/*"
+              ]
+            },
+            {
+              "Sid": "AllowStepFunctionsActions",
+              "Effect": "Allow",
+              "Action": [
+                "states:DescribeExecution",
+                "states:GetExecutionHistory",
+                "states:StartExecution",
+                "states:StopExecution",
+                "states:UpdateStateMachine"
+              ],
+              "Resource": [
+                "arn:aws:states:*:*:statemachine:*sagemaker*",
+                "arn:aws:states:*:*:execution:*sagemaker*:*"
+              ]
+            },
+            {
+              "Sid": "AllowSecretManagerActions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:CreateSecret"
+              ],
+              "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:AmazonSageMaker-*"
+              ]
+            },
+            {
+              "Sid": "AllowReadOnlySecretManagerActions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "secretsmanager:ResourceTag/SageMaker": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowServiceCatalogProvisionProduct",
+              "Effect": "Allow",
+              "Action": [
+                "servicecatalog:ProvisionProduct"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowServiceCatalogTerminateUpdateProvisionProduct",
+              "Effect": "Allow",
+              "Action": [
+                "servicecatalog:TerminateProvisionedProduct",
+                "servicecatalog:UpdateProvisionedProduct"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "servicecatalog:userLevel": "self"
+                }
+              }
+            },
+            {
+              "Sid": "AllowS3ObjectActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:AbortMultipartUpload"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*SageMaker*",
+                "arn:aws:s3:::*Sagemaker*",
+                "arn:aws:s3:::*sagemaker*",
+                "arn:aws:s3:::*aws-glue*"
+              ]
+            },
+            {
+              "Sid": "AllowS3GetObjectWithSageMakerExistingObjectTag",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ],
+              "Condition": {
+                "StringEqualsIgnoreCase": {
+                  "s3:ExistingObjectTag/SageMaker": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowS3GetObjectWithServiceCatalogProvisioningExistingObjectTag",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "s3:ExistingObjectTag/servicecatalog:provisioning": "true"
+                }
+              }
+            },
+            {
+              "Sid": "AllowS3BucketActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3:CreateBucket",
+                "s3:GetBucketLocation",
+                "s3:ListBucket",
+                "s3:ListAllMyBuckets",
+                "s3:GetBucketCors",
+                "s3:PutBucketCors"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowS3BucketACL",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketAcl",
+                "s3:PutObjectAcl"
+              ],
+              "Resource": [
+                "arn:aws:s3:::*SageMaker*",
+                "arn:aws:s3:::*Sagemaker*",
+                "arn:aws:s3:::*sagemaker*"
+              ]
+            },
+            {
+              "Sid": "AllowLambdaInvokeFunction",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:InvokeFunction"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:function:*SageMaker*",
+                "arn:aws:lambda:*:*:function:*sagemaker*",
+                "arn:aws:lambda:*:*:function:*Sagemaker*",
+                "arn:aws:lambda:*:*:function:*LabelingFunction*"
+              ]
+            },
+            {
+              "Sid": "AllowCreateServiceLinkedRoleForSageMakerApplicationAutoscaling",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/sagemaker.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_SageMakerEndpoint",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "sagemaker.application-autoscaling.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowCreateServiceLinkedRoleForRobomaker",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "robomaker.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSNSActions",
+              "Effect": "Allow",
+              "Action": [
+                "sns:Subscribe",
+                "sns:CreateTopic",
+                "sns:Publish"
+              ],
+              "Resource": [
+                "arn:aws:sns:*:*:*SageMaker*",
+                "arn:aws:sns:*:*:*Sagemaker*",
+                "arn:aws:sns:*:*:*sagemaker*"
+              ]
+            },
+            {
+              "Sid": "AllowPassRoleForSageMakerRoles",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*AmazonSageMaker*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": [
+                    "glue.amazonaws.com",
+                    "robomaker.amazonaws.com",
+                    "states.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "AllowPassRoleToSageMaker",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "sagemaker.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "AllowAthenaActions",
+              "Effect": "Allow",
+              "Action": [
+                "athena:ListDataCatalogs",
+                "athena:ListDatabases",
+                "athena:ListTableMetadata",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:StartQueryExecution",
+                "athena:StopQueryExecution"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowGlueCreateTable",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:table/*/sagemaker_tmp_*",
+                "arn:aws:glue:*:*:table/sagemaker_featurestore/*",
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*"
+              ]
+            },
+            {
+              "Sid": "AllowGlueUpdateTable",
+              "Effect": "Allow",
+              "Action": [
+                "glue:UpdateTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:table/sagemaker_featurestore/*",
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/sagemaker_featurestore"
+              ]
+            },
+            {
+              "Sid": "AllowGlueDeleteTable",
+              "Effect": "Allow",
+              "Action": [
+                "glue:DeleteTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:table/*/sagemaker_tmp_*",
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*"
+              ]
+            },
+            {
+              "Sid": "AllowGlueGetTablesAndDatabases",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:table/*",
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/*"
+              ]
+            },
+            {
+              "Sid": "AllowGlueGetAndCreateDatabase",
+              "Effect": "Allow",
+              "Action": [
+                "glue:CreateDatabase",
+                "glue:GetDatabase"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:database/sagemaker_featurestore",
+                "arn:aws:glue:*:*:database/sagemaker_processing",
+                "arn:aws:glue:*:*:database/default",
+                "arn:aws:glue:*:*:database/sagemaker_data_wrangler"
+              ]
+            },
+            {
+              "Sid": "AllowRedshiftDataActions",
+              "Effect": "Allow",
+              "Action": [
+                "redshift-data:ExecuteStatement",
+                "redshift-data:DescribeStatement",
+                "redshift-data:CancelStatement",
+                "redshift-data:GetStatementResult",
+                "redshift-data:ListSchemas",
+                "redshift-data:ListTables"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Sid": "AllowRedshiftGetClusterCredentials",
+              "Effect": "Allow",
+              "Action": [
+                "redshift:GetClusterCredentials"
+              ],
+              "Resource": [
+                "arn:aws:redshift:*:*:dbuser:*/sagemaker_access*",
+                "arn:aws:redshift:*:*:dbname:*"
+              ]
+            },
+            {
+              "Sid": "AllowListTagsForUserProfile",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListTags"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:user-profile/*"
+              ]
+            },
+            {
+              "Sid": "AgentConversations",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateConversation",
+                "sagemaker:GetConversation",
+                "sagemaker:UpdateConversation",
+                "sagemaker:DeleteConversation",
+                "sagemaker:InvokeAgent",
+                "sagemaker:SendTurnAction"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AgentSession",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:StartAgentSession",
+                "sagemaker:GetAgentSession",
+                "sagemaker:UpdateAgentSession"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowCloudformationListStackResources",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:ListStackResources"
+              ],
+              "Resource": "arn:aws:cloudformation:*:*:stack/SC-*"
+            },
+            {
+              "Sid": "AllowS3ExpressObjectActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3express:CreateSession"
+              ],
+              "Resource": [
+                "arn:aws:s3express:*:*:bucket/*SageMaker*",
+                "arn:aws:s3express:*:*:bucket/*Sagemaker*",
+                "arn:aws:s3express:*:*:bucket/*sagemaker*",
+                "arn:aws:s3express:*:*:bucket/*aws-glue*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowS3ExpressCreateBucketActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3express:CreateBucket"
+              ],
+              "Resource": [
+                "arn:aws:s3express:*:*:bucket/*SageMaker*",
+                "arn:aws:s3express:*:*:bucket/*Sagemaker*",
+                "arn:aws:s3express:*:*:bucket/*sagemaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowS3ExpressListBucketActions",
+              "Effect": "Allow",
+              "Action": [
+                "s3express:ListAllMyDirectoryBuckets"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-29T13:07:59.000Z",
-    "lastUpdatedDate": "2026-02-12T17:58:32.000Z"
+    "lastUpdatedDate": "2026-12-18T23:51:50.000Z"
   },
   "AmazonFreeRTOSFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonFreeRTOSFullAccess",
@@ -1115133,8 +1115880,8 @@
   },
   "AWSElasticDisasterRecoveryConsoleFullAccess_v2": {
     "arn": "arn:aws:iam::aws:policy/AWSElasticDisasterRecoveryConsoleFullAccess_v2",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2023-11-27T13:35:19.000Z",
@@ -1120191,10 +1120938,689 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2023-11-27T13:35:19.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ConsoleFullAccess1",
+              "Effect": "Allow",
+              "Action": [
+                "drs:*"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess2",
+              "Effect": "Allow",
+              "Action": [
+                "kms:ListAliases",
+                "kms:DescribeKey"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess3",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceTypeOfferings",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSnapshots",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:GetEbsEncryptionByDefault",
+                "ec2:GetEbsDefaultKmsKeyId",
+                "ec2:DescribeKeyPairs",
+                "ec2:DescribeCapacityReservations",
+                "ec2:DescribeHosts",
+                "ec2:GetInstanceTypesFromInstanceRequirements"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess4",
+              "Effect": "Allow",
+              "Action": "license-manager:ListLicenseConfigurations",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess5",
+              "Effect": "Allow",
+              "Action": "resource-groups:ListGroups",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess6",
+              "Effect": "Allow",
+              "Action": "elasticloadbalancing:DescribeLoadBalancers",
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess7",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ListInstanceProfiles",
+                "iam:ListRoles"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess8",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/AWSElasticDisasterRecoveryConversionServerRole",
+                "arn:aws:iam::*:role/service-role/AWSElasticDisasterRecoveryRecoveryInstanceRole",
+                "arn:aws:iam::*:role/service-role/AWSElasticDisasterRecoveryRecoveryInstanceWithLaunchActionsRole"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "ec2.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess9",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess10",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:ModifyLaunchTemplate",
+                "ec2:DeleteLaunchTemplateVersions",
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+              ],
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess11",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateLaunchTemplate"
+              ],
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess12",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DeleteVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess13",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:GetConsoleOutput",
+                "ec2:GetConsoleScreenshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess14",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess15",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess16",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSecurityGroup",
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Sid": "ConsoleFullAccess17",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess18",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "ec2:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess19",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSnapshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess20",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume",
+                "ec2:AttachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "ec2:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess21",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume",
+                "ec2:AttachVolume",
+                "ec2:StartInstances",
+                "ec2:GetConsoleOutput",
+                "ec2:GetConsoleScreenshot"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "ec2:ResourceTag/AWSDRS": "AllowLaunchingIntoThisInstance"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess22",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AttachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "ec2:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess23",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DetachVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:volume/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess24",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": "arn:aws:ec2:*:*:instance/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess25",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:RunInstances"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:image/*",
+                "arn:aws:ec2:*:*:network-interface/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess26",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:snapshot/*",
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:network-interface/*"
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateSecurityGroup",
+                    "CreateVolume",
+                    "CreateSnapshot",
+                    "RunInstances",
+                    "CreateNetworkInterface"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess27",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:launch-template/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateLaunchTemplate"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess28",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "cloudformation:ListStacks"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess29",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess30",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeInstanceInformation",
+                "ssm:DescribeParameters"
+              ],
+              "Resource": [
+                "*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess31",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand",
+                "ssm:StartAutomationExecution"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:automation-definition/AWS-CreateImage:$DEFAULT",
+                "arn:aws:ssm:*:*:document/AWS-CreateImage",
+                "arn:aws:ssm:*:*:document/AWSMigration-ValidateNetworkConnectivity",
+                "arn:aws:ssm:*:*:document/AWSMigration-VerifyMountedVolumes",
+                "arn:aws:ssm:*:*:document/AWSMigration-ValidateHttpResponse",
+                "arn:aws:ssm:*:*:document/AWSMigration-ValidateDiskSpace",
+                "arn:aws:ssm:*:*:document/AWSMigration-VerifyProcessIsRunning",
+                "arn:aws:ssm:*:*:document/AWSMigration-LinuxTimeSyncSetting",
+                "arn:aws:ssm:*:*:document/AWSDRS-ValidateNetworkConnectivity",
+                "arn:aws:ssm:*:*:document/AWSDRS-VerifyMountedVolumes",
+                "arn:aws:ssm:*:*:document/AWSDRS-ValidateHttpResponse",
+                "arn:aws:ssm:*:*:document/AWSDRS-ValidateDiskSpace",
+                "arn:aws:ssm:*:*:document/AWSDRS-VerifyProcessIsRunning",
+                "arn:aws:ssm:*:*:document/AWSDRS-LinuxTimeSyncSetting",
+                "arn:aws:ssm:*:*:document/AWSDRS-InstallDRAgentOnInstance",
+                "arn:aws:ssm:*:*:document/AWSDRS-VerifyTags",
+                "arn:aws:ssm:*:*:document/AWSEC2-ApplicationInsightsCloudwatchAgentInstallAndConfigure",
+                "arn:aws:ssm:*:*:automation-execution/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess32",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:SendCommand"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess33",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:ListDocuments",
+                "ssm:ListCommandInvocations"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "ConsoleFullAccess34",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameter",
+                "ssm:PutParameter"
+              ],
+              "Resource": "arn:aws:ssm:*:*:parameter/ManagedByAWSElasticDisasterRecoveryService-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess35",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeDocument",
+                "ssm:GetDocument"
+              ],
+              "Resource": "arn:aws:ssm:*:*:document/*"
+            },
+            {
+              "Sid": "ConsoleFullAccess36",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetParameters"
+              ],
+              "Resource": [
+                "arn:aws:ssm:*:*:parameter/ManagedByAWSElasticDisasterRecovery-*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": "ssm.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess37",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:GetAutomationExecution"
+              ],
+              "Resource": "arn:aws:ssm:*:*:automation-execution/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess38",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AssociateIamInstanceProfile"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess39",
+              "Effect": "Allow",
+              "Action": "ec2:CreateFleet",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ec2:*:*:fleet/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:image/*",
+                "arn:aws:ec2:*:*:launch-template/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess40",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": [
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:volume/*",
+                "arn:aws:ec2:*:*:snapshot/*",
+                "arn:aws:ec2:*:*:instance/*"
+              ],
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:CalledVia": [
+                    "drs.amazonaws.com"
+                  ]
+                },
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateFleet"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess41",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVolume"
+              ],
+              "Resource": "arn:aws:ec2:*:*:snapshot/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess42",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:RequestTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ConsoleFullAccess43",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterface"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ]
+            },
+            {
+              "Sid": "ConsoleFullAccess44",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateNetworkInterfacePermission"
+              ],
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "Bool": {
+                  "aws:ViaAWSService": "true"
+                },
+                "Null": {
+                  "aws:ResourceTag/AWSElasticDisasterRecoveryManaged": "false"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2023-11-27T13:35:19.000Z",
-    "lastUpdatedDate": "2026-06-18T22:57:18.000Z"
+    "lastUpdatedDate": "2026-12-18T20:28:38.000Z"
   },
   "AmazonOneEnterpriseFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonOneEnterpriseFullAccess",
@@ -1714821,8 +1716247,8 @@
   },
   "AmazonSageMakerAICoreAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerAICoreAccess",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2026-11-29T19:07:08.000Z",
@@ -1715359,10 +1716785,561 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2026-11-29T19:07:08.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PassExecutionRoleToSageMaker",
+              "Effect": "Allow",
+              "Action": "iam:PassRole",
+              "Resource": [
+                "arn:aws:iam::*:role/service-role/*SageMaker*",
+                "arn:aws:iam::*:role/service-role/*Sagemaker*",
+                "arn:aws:iam::*:role/service-role/*sagemaker*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "iam:AssociatedResourceArn": "arn:aws:sagemaker:*:*:*"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "iam:PassedToService": [
+                    "sagemaker.amazonaws.com",
+                    "job.sagemaker.amazonaws.com"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "SandboxEniCreateNetwork",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": [
+                "arn:aws:ec2:*:*:subnet/*",
+                "arn:aws:ec2:*:*:security-group/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SandboxEniCreateTagged",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": [
+                    "ManagedBySageMaker"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SandboxEniDelete",
+              "Effect": "Allow",
+              "Action": "ec2:DeleteNetworkInterface",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:ResourceTag/ManagedBySageMaker": ""
+                }
+              }
+            },
+            {
+              "Sid": "SandboxEniAttachGrant",
+              "Effect": "Allow",
+              "Action": "ec2:CreateNetworkInterfacePermission",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:ResourceTag/ManagedBySageMaker": "",
+                  "ec2:Permission": "INSTANCE-ATTACH"
+                }
+              }
+            },
+            {
+              "Sid": "SandboxEniTagOnCreate",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "ManagedBySageMaker"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/ManagedBySageMaker": "",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "ec2:CreateAction": "CreateNetworkInterface"
+                }
+              }
+            },
+            {
+              "Sid": "SandboxEniModify",
+              "Effect": "Allow",
+              "Action": "ec2:ModifyNetworkInterfaceAttribute",
+              "Resource": "arn:aws:ec2:*:*:network-interface/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "aws:ResourceTag/ManagedBySageMaker": ""
+                }
+              }
+            },
+            {
+              "Sid": "SandboxEniDescribe",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeAvailabilityZones"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockModelDiscovery",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:GetFoundationModel",
+                "bedrock:ListFoundationModels",
+                "bedrock:ListInferenceProfiles",
+                "bedrock:GetModelInvocationLoggingConfiguration"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "LogsInsightsQueries",
+              "Effect": "Allow",
+              "Action": [
+                "logs:StartQuery",
+                "logs:GetQueryResults",
+                "logs:FilterLogEvents"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/sagemaker/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "LogsInsightsQueryStop",
+              "Effect": "Allow",
+              "Action": "logs:StopQuery",
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "CloudWatchMetricReads",
+              "Effect": "Allow",
+              "Action": [
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "DeploymentLookups",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeCapacityReservations",
+                "ec2:DescribeInstanceTypes",
+                "pricing:GetProducts",
+                "servicequotas:GetAWSDefaultServiceQuota",
+                "servicequotas:ListAWSDefaultServiceQuotas",
+                "servicequotas:GetRequestedServiceQuotaChange"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "SageMakerQuotaRead",
+              "Effect": "Allow",
+              "Action": "servicequotas:GetServiceQuota",
+              "Resource": "arn:aws:servicequotas:*:*:sagemaker/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GitRepoAccess",
+              "Effect": "Allow",
+              "Action": [
+                "codecommit:CreateRepository",
+                "codecommit:GetRepository",
+                "codecommit:GitPull",
+                "codecommit:GitPush"
+              ],
+              "Resource": "arn:aws:codecommit:*:*:sagemaker-p-*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "RoleInspection",
+              "Effect": "Allow",
+              "Action": "iam:GetRole",
+              "Resource": [
+                "arn:aws:iam::*:role/*SageMaker*",
+                "arn:aws:iam::*:role/*Sagemaker*",
+                "arn:aws:iam::*:role/*sagemaker*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockModelInvoke",
+              "Effect": "Allow",
+              "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "Resource": [
+                "arn:aws:bedrock:*:*:inference-profile/*",
+                "arn:aws:bedrock:*:*:project/default"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "DataCatalogRead",
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetCatalog",
+                "glue:GetCatalogs",
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetPartition",
+                "glue:GetPartitions",
+                "glue:GetTags"
+              ],
+              "Resource": [
+                "arn:aws:glue:*:*:catalog",
+                "arn:aws:glue:*:*:catalog/*",
+                "arn:aws:glue:*:*:database/*",
+                "arn:aws:glue:*:*:table/*/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "DataCatalogAssetRead",
+              "Effect": "Allow",
+              "Action": [
+                "glue:SearchAssets",
+                "glue:GetAsset",
+                "glue:ListIterableForms",
+                "glue:BatchGetIterableForms",
+                "glue:GetLineageNode",
+                "glue:GetGlossary",
+                "glue:ListGlossaries",
+                "glue:GetGlossaryTerm",
+                "glue:ListGlossaryTerms",
+                "glue:GetFormType",
+                "glue:ListFormTypes",
+                "aws-catalog:GetCatalogDiscovery"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AthenaWorkGroupQuery",
+              "Effect": "Allow",
+              "Action": [
+                "athena:GetWorkGroup",
+                "athena:StartQueryExecution",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults"
+              ],
+              "Resource": "arn:aws:athena:*:*:workgroup/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AthenaListWorkGroups",
+              "Effect": "Allow",
+              "Action": "athena:ListWorkGroups",
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AthenaResultBucketLocation",
+              "Effect": "Allow",
+              "Action": "s3:GetBucketLocation",
+              "Resource": "arn:aws:s3:::*sagemaker*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AgentConversations",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateConversation",
+                "sagemaker:GetConversation",
+                "sagemaker:UpdateConversation",
+                "sagemaker:DeleteConversation",
+                "sagemaker:InvokeAgent",
+                "sagemaker:SendTurnAction"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AgentConversationList",
+              "Effect": "Allow",
+              "Action": "sagemaker:ListConversations",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AgentSession",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:StartAgentSession",
+                "sagemaker:GetAgentSession",
+                "sagemaker:UpdateAgentSession"
+              ],
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "StudioSpaceReads",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:DescribeDomain",
+                "sagemaker:DescribeUserProfile",
+                "sagemaker:DescribeSpace",
+                "sagemaker:DescribeApp"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:domain/*",
+                "arn:aws:sagemaker:*:*:user-profile/*",
+                "arn:aws:sagemaker:*:*:space/*",
+                "arn:aws:sagemaker:*:*:app/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "StudioSpaceLists",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:ListSpaces",
+                "sagemaker:ListApps"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEqualsIfExists": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "StudioSpaceTagReads",
+              "Effect": "Allow",
+              "Action": "sagemaker:ListTags",
+              "Resource": "arn:aws:sagemaker:*:*:space/${sagemaker:DomainId}/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "OwnPrivateSpaceWrites",
+              "Effect": "Allow",
+              "Action": [
+                "sagemaker:CreateSpace",
+                "sagemaker:UpdateSpace",
+                "sagemaker:CreateApp",
+                "sagemaker:DeleteApp"
+              ],
+              "Resource": [
+                "arn:aws:sagemaker:*:*:space/${sagemaker:DomainId}/*",
+                "arn:aws:sagemaker:*:*:app/${sagemaker:DomainId}/*/*/*"
+              ],
+              "Condition": {
+                "ArnLike": {
+                  "sagemaker:OwnerUserProfileArn": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "sagemaker:SpaceSharingType": "Private"
+                }
+              }
+            },
+            {
+              "Sid": "SpaceProjectTagOnCreate",
+              "Effect": "Allow",
+              "Action": "sagemaker:AddTags",
+              "Resource": "arn:aws:sagemaker:*:*:space/*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "sagemaker:project-id"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "sagemaker:TaggingAction": "CreateSpace"
+                }
+              }
+            },
+            {
+              "Sid": "OwnAppTagOnCreate",
+              "Effect": "Allow",
+              "Action": "sagemaker:AddTags",
+              "Resource": "arn:aws:sagemaker:*:*:app/${sagemaker:DomainId}/*/*/*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "sagemaker:user-profile-arn",
+                    "sagemaker:domain-arn",
+                    "sagemaker:space-arn",
+                    "sagemaker:project-id"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}",
+                  "sagemaker:TaggingAction": "CreateApp"
+                }
+              }
+            },
+            {
+              "Sid": "ProjectDefaultSpaceTag",
+              "Effect": "Allow",
+              "Action": "sagemaker:AddTags",
+              "Resource": "arn:aws:sagemaker:*:*:project/*",
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "aws:TagKeys": [
+                    "studio:default-space:*"
+                  ]
+                },
+                "ForAnyValue:StringLike": {
+                  "aws:TagKeys": [
+                    "studio:default-space:*"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "OwnProfilePresignedUrl",
+              "Effect": "Allow",
+              "Action": "sagemaker:CreatePresignedDomainUrl",
+              "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "BedrockMarketplace",
+              "Effect": "Allow",
+              "Action": [
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:ViewSubscriptions"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:CalledViaLast": "bedrock.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-11-29T19:07:08.000Z",
-    "lastUpdatedDate": "2026-11-29T19:07:08.000Z"
+    "lastUpdatedDate": "2026-12-18T23:54:22.000Z"
   },
   "AmazonSageMakerAIModelMonitoringAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonSageMakerAIModelMonitoringAccess",
