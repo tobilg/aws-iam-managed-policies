@@ -1638813,8 +1638813,8 @@
   },
   "AIDevOpsOperatorAppAccessPolicy": {
     "arn": "arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy",
-    "latestVersionId": "v14",
-    "versionsCount": 14,
+    "latestVersionId": "v15",
+    "versionsCount": 15,
     "versions": {
       "v1": {
         "createdDate": "2026-03-26T03:42:13.000Z",
@@ -1640439,10 +1640439,164 @@
             }
           ]
         }
+      },
+      "v15": {
+        "createdDate": "2026-03-26T03:42:13.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowOperatorAgentSpaceActions",
+              "Effect": "Allow",
+              "Action": [
+                "aidevops:CompleteUserAssociation",
+                "aidevops:CreateAccessToken",
+                "aidevops:CreateAsset",
+                "aidevops:CreateAssetFile",
+                "aidevops:CreateBacklogTask",
+                "aidevops:CreateChat",
+                "aidevops:CreateKnowledgeItem",
+                "aidevops:CreateTrigger",
+                "aidevops:DeleteAsset",
+                "aidevops:DeleteAssetFile",
+                "aidevops:DeleteKnowledgeItem",
+                "aidevops:DeleteTrigger",
+                "aidevops:DeleteUserAssociation",
+                "aidevops:DescribeServices",
+                "aidevops:DescribeSupportLevel",
+                "aidevops:DiscoverTopology",
+                "aidevops:EndChatForCase",
+                "aidevops:GetAccessToken",
+                "aidevops:GetAgentSpace",
+                "aidevops:GetAsset",
+                "aidevops:GetAssetContent",
+                "aidevops:GetAssetFile",
+                "aidevops:GetAssociation",
+                "aidevops:GetBacklogTask",
+                "aidevops:GetChat",
+                "aidevops:GetKnowledgeGraph",
+                "aidevops:GetKnowledgeItem",
+                "aidevops:GetPlan",
+                "aidevops:GetRecommendation",
+                "aidevops:GetTrigger",
+                "aidevops:GetUserAssociation",
+                "aidevops:InitiateChatForCase",
+                "aidevops:InitiateUserAssociation",
+                "aidevops:ListAccessTokens",
+                "aidevops:ListAgentSpaceMetrics",
+                "aidevops:ListAssetChanges",
+                "aidevops:ListAssetFiles",
+                "aidevops:ListAssets",
+                "aidevops:ListAssetTypes",
+                "aidevops:ListAssetVersions",
+                "aidevops:ListAssociations",
+                "aidevops:ListBacklogTasks",
+                "aidevops:ListChats",
+                "aidevops:ListExecutions",
+                "aidevops:ListGoals",
+                "aidevops:ListJournalRecords",
+                "aidevops:ListKnowledgeItems",
+                "aidevops:ListKnowledgeItemVersions",
+                "aidevops:ListPendingMessages",
+                "aidevops:ListRecommendations",
+                "aidevops:ListTriggers",
+                "aidevops:ListUserAssociations",
+                "aidevops:ListWebhooks",
+                "aidevops:RevokeAccessToken",
+                "aidevops:RotateAccessToken",
+                "aidevops:SearchAssets",
+                "aidevops:SendMessage",
+                "aidevops:StopPlan",
+                "aidevops:UpdateApprovalAction",
+                "aidevops:UpdateAsset",
+                "aidevops:UpdateAssetFile",
+                "aidevops:UpdateBacklogTask",
+                "aidevops:UpdateChat",
+                "aidevops:UpdateGoal",
+                "aidevops:UpdateKnowledgeItem",
+                "aidevops:UpdateRecommendation",
+                "aidevops:UpdateTrigger",
+                "aidevops:UpdateUserAssociation"
+              ],
+              "Resource": [
+                "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
+                "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}/*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowOperatorAccountActions",
+              "Effect": "Allow",
+              "Action": [
+                "aidevops:GetAccountUsage",
+                "aidevops:GetCatalogCapability",
+                "aidevops:ListCatalogCapabilities",
+                "aidevops:ListCatalogCapabilityFiles",
+                "aidevops:ListCatalogCapabilityTypes"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSupportOperatorActions",
+              "Effect": "Allow",
+              "Action": [
+                "support:DescribeCases",
+                "support:DescribeServices",
+                "support:InitiateChatForCase",
+                "support:DescribeSupportLevel",
+                "support:CreateCase",
+                "support:AddCommunicationToCase",
+                "support:DescribeSupportedLanguages"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowSecretsManagerOperatorActions",
+              "Effect": "Allow",
+              "Action": [
+                "secretsmanager:CreateSecret",
+                "secretsmanager:ListSecrets"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "AllowTranscribeOperatorActions",
+              "Effect": "Allow",
+              "Action": [
+                "transcribe:StartStreamTranscriptionWebSocket"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-03-26T03:42:13.000Z",
-    "lastUpdatedDate": "2026-12-10T19:17:07.000Z"
+    "lastUpdatedDate": "2026-12-19T20:15:22.000Z"
   },
   "AIDevOpsAgentFullAccess": {
     "arn": "arn:aws:iam::aws:policy/AIDevOpsAgentFullAccess",
