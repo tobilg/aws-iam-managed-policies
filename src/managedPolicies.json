@@ -350660,8 +350660,8 @@
   },
   "AmazonGuardDutyServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonGuardDutyServiceRolePolicy",
-    "latestVersionId": "v13",
-    "versionsCount": 13,
+    "latestVersionId": "v14",
+    "versionsCount": 14,
     "versions": {
       "v1": {
         "createdDate": "2017-11-28T20:12:59.000Z",
@@ -352739,10 +352739,315 @@
             }
           ]
         }
+      },
+      "v14": {
+        "createdDate": "2017-11-28T20:12:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "GuardDutyGetDescribeListPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeImages",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeTransitGatewayAttachments",
+                "organizations:ListAccounts",
+                "organizations:DescribeAccount",
+                "organizations:DescribeOrganization",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetEncryptionConfiguration",
+                "s3:GetBucketTagging",
+                "s3:GetAccountPublicAccessBlock",
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:GetBucketAcl",
+                "s3:GetBucketPolicy",
+                "s3:GetBucketPolicyStatus",
+                "lambda:GetFunctionConfiguration",
+                "lambda:ListTags",
+                "eks:ListClusters",
+                "eks:DescribeCluster",
+                "ec2:DescribeVpcEndpointServices",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSecurityGroups",
+                "ecs:ListClusters",
+                "ecs:DescribeClusters",
+                "ecs:DescribeTasks",
+                "ecs:DescribeTaskDefinition"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "GuardDutyCreateSLRPolicy",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "malware-protection.guardduty.amazonaws.com"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateVpcEndpointPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateVpcEndpoint",
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                },
+                "StringLike": {
+                  "ec2:VpceServiceName": [
+                    "com.amazonaws.*.guardduty-data",
+                    "com.amazonaws.*.guardduty-data-fips"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyModifyDeleteVpcEndpointPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:ModifyVpcEndpoint",
+                "ec2:DeleteVpcEndpoints"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/GuardDutyManaged": false
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateModifyVpcEndpointNetworkPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateVpcEndpoint",
+                "ec2:ModifyVpcEndpoint"
+              ],
+              "Resource": [
+                "arn:aws:ec2:*:*:vpc/*",
+                "arn:aws:ec2:*:*:security-group/*",
+                "arn:aws:ec2:*:*:subnet/*"
+              ]
+            },
+            {
+              "Sid": "GuardDutyCreateTagsDuringVpcEndpointCreationPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:vpc-endpoint/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateVpcEndpoint"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutySecurityGroupManagementPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DeleteSecurityGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "Null": {
+                  "aws:ResourceTag/GuardDutyManaged": false
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateSecurityGroupPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSecurityGroup",
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:RequestTag/GuardDutyManaged": "*"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateSecurityGroupForVpcPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateSecurityGroup",
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Sid": "GuardDutyCreateTagsDuringSecurityGroupCreationPolicy",
+              "Effect": "Allow",
+              "Action": "ec2:CreateTags",
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": "CreateSecurityGroup"
+                },
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyCreateEksAddonPolicy",
+              "Effect": "Allow",
+              "Action": "eks:CreateAddon",
+              "Resource": "arn:aws:eks:*:*:cluster/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyEksAddonManagementPolicy",
+              "Effect": "Allow",
+              "Action": [
+                "eks:DeleteAddon",
+                "eks:UpdateAddon",
+                "eks:DescribeAddon"
+              ],
+              "Resource": "arn:aws:eks:*:*:addon/*/aws-guardduty-agent/*"
+            },
+            {
+              "Sid": "GuardDutyEksClusterTagResourcePolicy",
+              "Effect": "Allow",
+              "Action": "eks:TagResource",
+              "Resource": "arn:aws:eks:*:*:cluster/*",
+              "Condition": {
+                "ForAnyValue:StringEquals": {
+                  "aws:TagKeys": "GuardDutyManaged"
+                }
+              }
+            },
+            {
+              "Sid": "GuardDutyEcsPutAccountSettingsDefaultPolicy",
+              "Effect": "Allow",
+              "Action": "ecs:PutAccountSettingDefault",
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ecs:account-setting": [
+                    "guardDutyActivate"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "SsmCreateDescribeUpdateDeleteStartAssociationPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:DescribeAssociation",
+                "ssm:DeleteAssociation",
+                "ssm:UpdateAssociation",
+                "ssm:CreateAssociation",
+                "ssm:StartAssociationsOnce"
+              ],
+              "Resource": "arn:aws:ssm:*:*:association/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/GuardDutyManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SsmAddTagsToResourcePermission",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:AddTagsToResource"
+              ],
+              "Resource": "arn:aws:ssm:*:*:association/*",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "GuardDutyManaged"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceTag/GuardDutyManaged": "true"
+                }
+              }
+            },
+            {
+              "Sid": "SsmCreateUpdateAssociationInstanceDocumentPermission",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:CreateAssociation",
+                "ssm:UpdateAssociation"
+              ],
+              "Resource": "arn:aws:ssm:*:*:document/AmazonGuardDuty-ConfigureRuntimeMonitoringSsmPlugin"
+            },
+            {
+              "Sid": "SsmSendCommandPermission",
+              "Effect": "Allow",
+              "Action": "ssm:SendCommand",
+              "Resource": [
+                "arn:aws:ec2:*:*:instance/*",
+                "arn:aws:ssm:*:*:document/AmazonGuardDuty-ConfigureRuntimeMonitoringSsmPlugin"
+              ]
+            },
+            {
+              "Sid": "SsmGetCommandStatus",
+              "Effect": "Allow",
+              "Action": "ssm:GetCommandInvocation",
+              "Resource": "*"
+            },
+            {
+              "Sid": "CloudTrailCreateServiceLinkedChannelSid",
+              "Effect": "Allow",
+              "Action": [
+                "cloudtrail:CreateServiceLinkedChannel"
+              ],
+              "Resource": "arn:aws:cloudtrail:*:*:channel/aws-service-channel/guardduty/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GdLatticeCreateManagedSnvaAssociation",
+              "Effect": "Allow",
+              "Action": "vpc-lattice:CreateServiceNetworkVpcAssociation",
+              "Resource": "arn:aws:vpc-lattice:*:*:servicenetworkvpcassociation/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "GdLatticeAssociateViaAwsService",
+              "Effect": "Allow",
+              "Action": "vpc-lattice:AssociateViaAWSService",
+              "Resource": "*"
+            },
+            {
+              "Sid": "LambdaGetWebFunctionRevisionPermission",
+              "Effect": "Allow",
+              "Action": [
+                "lambda:GetWebFunctionRevision"
+              ],
+              "Resource": [
+                "arn:aws:lambda:*:*:web-function/*/revision/*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2017-11-28T20:12:59.000Z",
-    "lastUpdatedDate": "2026-09-09T21:27:07.000Z"
+    "lastUpdatedDate": "2026-12-22T18:30:31.000Z"
   },
   "AmazonGuardDutyReadOnlyAccess": {
     "arn": "arn:aws:iam::aws:policy/AmazonGuardDutyReadOnlyAccess",
@@ -660616,8 +660921,8 @@
   },
   "AWSCompromisedKeyQuarantine": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantine",
-    "latestVersionId": "v1",
-    "versionsCount": 1,
+    "latestVersionId": "v2",
+    "versionsCount": 2,
     "versions": {
       "v1": {
         "createdDate": "2020-08-11T18:04:13.000Z",
@@ -660662,10 +660967,70 @@
             }
           ]
         }
+      },
+      "v2": {
+        "createdDate": "2020-08-11T18:04:13.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateUser",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "lambda:CreateFunction",
+                "lightsail:Create*",
+                "lightsail:Start*",
+                "lightsail:Delete*",
+                "lightsail:Update*",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:DownloadDefaultKeyPair",
+                "payments:*",
+                "invoicing:*",
+                "tax:GetTaxRegistration",
+                "tax:ListTaxRegistrations",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListSupplementalTaxRegistrations",
+                "tax:GetTaxInheritance",
+                "tax:GetExemptions",
+                "tax:PutTaxRegistration",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:BatchDeleteTaxRegistration",
+                "tax:PutSupplementalTaxRegistration",
+                "tax:DeleteSupplementalTaxRegistration",
+                "tax:PutTaxInheritance",
+                "tax:UpdateExemptions"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2020-08-11T18:04:13.000Z",
-    "lastUpdatedDate": "2020-08-11T18:04:13.000Z"
+    "lastUpdatedDate": "2026-12-23T03:01:31.000Z"
   },
   "ServerMigration_ServiceRole": {
     "arn": "arn:aws:iam::aws:policy/service-role/ServerMigration_ServiceRole",
@@ -924298,8 +924663,8 @@
   },
   "AWSCompromisedKeyQuarantineV2": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV2",
-    "latestVersionId": "v5",
-    "versionsCount": 5,
+    "latestVersionId": "v6",
+    "versionsCount": 6,
     "versions": {
       "v1": {
         "createdDate": "2021-04-21T22:30:59.000Z",
@@ -924695,10 +925060,131 @@
             }
           ]
         }
+      },
+      "v6": {
+        "createdDate": "2021-04-21T22:30:59.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "cloudtrail:LookupEvents",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "iam:AddUserToGroup",
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreatePolicyVersion",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PassRole",
+                "iam:PutGroupPolicy",
+                "iam:PutRolePolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:SetDefaultPolicyVersion",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:UpdateLoginProfile",
+                "iam:UpdateUser",
+                "invoicing:*",
+                "lambda:AddLayerVersionPermission",
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:GetPolicy",
+                "lambda:ListTags",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lightsail:Create*",
+                "lightsail:Delete*",
+                "lightsail:DownloadDefaultKeyPair",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:Start*",
+                "lightsail:Update*",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "payments:*",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketAcl",
+                "s3:PutBucketOwnershipControls",
+                "s3:DeleteBucketPolicy",
+                "s3:ObjectOwnerOverrideToBucketOwner",
+                "s3:PutAccountPublicAccessBlock",
+                "s3:PutBucketPolicy",
+                "s3:ListAllMyBuckets",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:CreateReservedInstancesListing",
+                "savingsplans:CreateSavingsPlan",
+                "ecs:CreateService",
+                "ecs:CreateCluster",
+                "ecs:RegisterTaskDefinition",
+                "ecr:GetAuthorizationToken",
+                "bedrock:CreateModelInvocationJob",
+                "bedrock:InvokeModelWithResponseStream",
+                "bedrock:CreateFoundationModelAgreement",
+                "bedrock:PutFoundationModelEntitlement",
+                "bedrock:InvokeModel",
+                "s3:CreateBucket",
+                "s3:PutBucketCors",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateProcessingJob",
+                "ses:GetSendQuota",
+                "ses:ListIdentities",
+                "sts:GetSessionToken",
+                "sts:GetFederationToken",
+                "amplify:CreateDeployment",
+                "amplify:CreateBackendEnvironment",
+                "codebuild:CreateProject",
+                "glue:CreateJob",
+                "iam:DeleteRole",
+                "iam:DeleteAccessKey",
+                "iam:ListUsers",
+                "lambda:GetEventSourceMapping",
+                "sns:GetSMSAttributes",
+                "mediapackagev2:CreateChannel",
+                "tax:GetTaxRegistration",
+                "tax:ListTaxRegistrations",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListSupplementalTaxRegistrations",
+                "tax:GetTaxInheritance",
+                "tax:GetExemptions",
+                "tax:PutTaxRegistration",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:BatchDeleteTaxRegistration",
+                "tax:PutSupplementalTaxRegistration",
+                "tax:DeleteSupplementalTaxRegistration",
+                "tax:PutTaxInheritance",
+                "tax:UpdateExemptions"
+              ],
+              "Resource": [
+                "*"
+              ]
+            }
+          ]
+        }
       }
     },
     "createdDate": "2021-04-21T22:30:59.000Z",
-    "lastUpdatedDate": "2024-10-02T16:41:39.000Z"
+    "lastUpdatedDate": "2026-12-23T03:03:02.000Z"
   },
   "AWSSystemsManagerOpsDataSyncServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSSystemsManagerOpsDataSyncServiceRolePolicy",
@@ -1171754,8 +1172240,8 @@
   },
   "AWSCompromisedKeyQuarantineV3": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV3",
-    "latestVersionId": "v4",
-    "versionsCount": 4,
+    "latestVersionId": "v5",
+    "versionsCount": 5,
     "versions": {
       "v1": {
         "createdDate": "2024-08-21T17:36:49.000Z",
@@ -1172204,10 +1172690,167 @@
             }
           ]
         }
+      },
+      "v5": {
+        "createdDate": "2024-08-21T17:36:49.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "cloudtrail:LookupEvents",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:CreateReservedInstancesListing",
+                "iam:AddUserToGroup",
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreatePolicyVersion",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PassRole",
+                "iam:PutGroupPolicy",
+                "iam:PutRolePolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:SetDefaultPolicyVersion",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:UpdateLoginProfile",
+                "iam:UpdateUser",
+                "iam:DeleteRole",
+                "iam:DeleteAccessKey",
+                "iam:ListUsers",
+                "iam:CreateServiceSpecificCredential",
+                "iam:ResetServiceSpecificCredential",
+                "iam:UpdateServiceSpecificCredential",
+                "lambda:AddLayerVersionPermission",
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:GetPolicy",
+                "lambda:ListTags",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lambda:GetEventSourceMapping",
+                "lightsail:Create*",
+                "lightsail:Delete*",
+                "lightsail:DownloadDefaultKeyPair",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:Start*",
+                "lightsail:Update*",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "organizations:LeaveOrganization",
+                "organizations:AcceptHandshake",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketAcl",
+                "s3:PutBucketOwnershipControls",
+                "s3:DeleteBucketPolicy",
+                "s3:ObjectOwnerOverrideToBucketOwner",
+                "s3:PutAccountPublicAccessBlock",
+                "s3:PutBucketPolicy",
+                "s3:ListAllMyBuckets",
+                "s3:CreateBucket",
+                "s3:PutBucketCors",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "s3:PutEncryptionConfiguration",
+                "savingsplans:CreateSavingsPlan",
+                "ecs:CreateService",
+                "ecs:CreateCluster",
+                "ecs:RegisterTaskDefinition",
+                "ecr:GetAuthorizationToken",
+                "bedrock:CreateModelInvocationJob",
+                "bedrock:InvokeModelWithResponseStream",
+                "bedrock:CreateFoundationModelAgreement",
+                "bedrock:PutFoundationModelEntitlement",
+                "bedrock:InvokeModel",
+                "bedrock:CallWithBearerToken",
+                "bedrock-mantle:CallWithBearerToken",
+                "bedrock-mantle:Create*",
+                "bedrock-mantle:Delete*",
+                "bedrock-mantle:Update*",
+                "bedrock-mantle:Put*",
+                "bedrock-mantle:Cancel*",
+                "bedrock-mantle:ArchiveProject",
+                "bedrock-mantle:Associate*",
+                "bedrock-mantle:TagResource",
+                "bedrock-mantle:UntagResource",
+                "bedrock-mantle:Disassociate*",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateProcessingJob",
+                "ses:GetSendQuota",
+                "ses:ListIdentities",
+                "sts:GetSessionToken",
+                "sts:GetFederationToken",
+                "amplify:CreateDeployment",
+                "amplify:CreateBackendEnvironment",
+                "codebuild:CreateProject",
+                "glue:CreateJob",
+                "sns:GetSMSAttributes",
+                "mediapackagev2:CreateChannel",
+                "logs:PutLogEvents",
+                "kms:PutKeyPolicy",
+                "kms:RetireGrant",
+                "kms:RevokeGrant",
+                "kms:ScheduleKeyDeletion",
+                "kms:DeleteImportedKeyMaterial",
+                "payments:*",
+                "invoicing:*",
+                "tax:GetTaxRegistration",
+                "tax:ListTaxRegistrations",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListSupplementalTaxRegistrations",
+                "tax:GetTaxInheritance",
+                "tax:GetExemptions",
+                "tax:PutTaxRegistration",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:BatchDeleteTaxRegistration",
+                "tax:PutSupplementalTaxRegistration",
+                "tax:DeleteSupplementalTaxRegistration",
+                "tax:PutTaxInheritance",
+                "tax:UpdateExemptions"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "kms:ViaService": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-08-21T17:36:49.000Z",
-    "lastUpdatedDate": "2026-11-09T21:37:07.000Z"
+    "lastUpdatedDate": "2026-12-23T03:03:02.000Z"
   },
   "AWSPCSServiceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSPCSServiceRolePolicy",
@@ -1176311,8 +1176954,8 @@
   },
   "AmazonEKSLoadBalancingPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy",
-    "latestVersionId": "v10",
-    "versionsCount": 10,
+    "latestVersionId": "v11",
+    "versionsCount": 11,
     "versions": {
       "v1": {
         "createdDate": "2024-10-30T20:18:06.000Z",
@@ -1178717,10 +1179360,250 @@
             }
           ]
         }
+      },
+      "v11": {
+        "createdDate": "2024-10-30T20:18:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:CreateLoadBalancer",
+                "elasticloadbalancing:CreateTargetGroup",
+                "elasticloadbalancing:CreateListener",
+                "elasticloadbalancing:CreateRule",
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks:eks-cluster-name",
+                    "ingress.eks.amazonaws.com/stack",
+                    "ingress.eks.amazonaws.com/resource",
+                    "service.eks.amazonaws.com/stack",
+                    "service.eks.amazonaws.com/resource",
+                    "gateway.eks.amazonaws.com.alb/stack",
+                    "gateway.eks.amazonaws.com.alb/resource",
+                    "gateway.eks.amazonaws.com.nlb/stack",
+                    "gateway.eks.amazonaws.com.nlb/resource"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateSecurityGroup"
+              ],
+              "Resource": "arn:aws:ec2:*:*:vpc/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:RegisterTargets"
+              ],
+              "Resource": "arn:aws:elasticloadbalancing:*:*:targetgroup/*/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group-rule/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringLike": {
+                  "aws:ResourceTag/Name": "eks-cluster-sg*"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupIngress"
+              ],
+              "Resource": "arn:aws:ec2:*:*:security-group/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:AddTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "elasticloadbalancing:CreateAction": [
+                    "CreateLoadBalancer",
+                    "CreateTargetGroup",
+                    "CreateListener",
+                    "CreateRule"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:CreateTags"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "ec2:CreateAction": [
+                    "CreateSecurityGroup",
+                    "AuthorizeSecurityGroupIngress"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "elasticloadbalancing:ModifyLoadBalancerAttributes",
+                "elasticloadbalancing:SetIpAddressType",
+                "elasticloadbalancing:SetSecurityGroups",
+                "elasticloadbalancing:SetSubnets",
+                "elasticloadbalancing:ModifyTargetGroup",
+                "elasticloadbalancing:ModifyTargetGroupAttributes",
+                "elasticloadbalancing:ModifyListener",
+                "elasticloadbalancing:AddListenerCertificates",
+                "elasticloadbalancing:ModifyListenerAttributes",
+                "elasticloadbalancing:RemoveListenerCertificates",
+                "elasticloadbalancing:ModifyRule",
+                "elasticloadbalancing:ModifyIpPools",
+                "elasticloadbalancing:ModifyCapacityReservation",
+                "elasticloadbalancing:DescribeLoadBalancers"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "wafv2:AssociateWebACL",
+                "wafv2:DisassociateWebACL"
+              ],
+              "Resource": [
+                "arn:aws:wafv2:*:*:*/webacl/*/*",
+                "arn:aws:elasticloadbalancing:*:*:loadbalancer/app/*/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "shield:CreateProtection",
+                "shield:DeleteProtection"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "shield:TagResource"
+              ],
+              "Resource": "arn:aws:shield::*:protection/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/eks:eks-cluster-name": "${aws:PrincipalTag/eks:eks-cluster-name}"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "eks:eks-cluster-name",
+                    "ingress.eks.amazonaws.com/stack",
+                    "ingress.eks.amazonaws.com/resource",
+                    "service.eks.amazonaws.com/stack",
+                    "service.eks.amazonaws.com/resource",
+                    "gateway.eks.amazonaws.com.alb/stack",
+                    "gateway.eks.amazonaws.com.alb/resource",
+                    "gateway.eks.amazonaws.com.nlb/stack",
+                    "gateway.eks.amazonaws.com.nlb/resource"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:DescribeUserPoolClient",
+                "acm:ListCertificates",
+                "acm:DescribeCertificate",
+                "wafv2:GetWebACL",
+                "wafv2:GetWebACLForResource",
+                "wafv2:ListWebACLs",
+                "elasticloadbalancing:SetWebAcl",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:SetRulePriorities"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeVpcClassicLink",
+                "ec2:DescribeInstances",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeClassicLinkInstances",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeCoipPools",
+                "ec2:GetCoipPoolUsage",
+                "ec2:GetSecurityGroupsForVpc",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeIpamPools",
+                "ec2:ValidateSecurityGroupQuotasForInterface"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateServiceLinkedRole"
+              ],
+              "Resource": "arn:aws:iam::*:role/aws-service-role/elasticloadbalancing.amazonaws.com/AWSServiceRoleForElasticLoadBalancing",
+              "Condition": {
+                "StringEquals": {
+                  "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2024-10-30T20:18:06.000Z",
-    "lastUpdatedDate": "2026-08-20T23:07:13.000Z"
+    "lastUpdatedDate": "2026-12-22T19:20:20.000Z"
   },
   "AmazonEKSBlockStoragePolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonEKSBlockStoragePolicy",
@@ -1719593,8 +1720476,8 @@
   },
   "AWSCompromisedKeyQuarantineV4": {
     "arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV4",
-    "latestVersionId": "v3",
-    "versionsCount": 3,
+    "latestVersionId": "v4",
+    "versionsCount": 4,
     "versions": {
       "v1": {
         "createdDate": "2026-11-06T00:37:07.000Z",
@@ -1720327,10 +1721210,284 @@
             }
           ]
         }
+      },
+      "v4": {
+        "createdDate": "2026-11-06T00:37:07.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Deny",
+              "Action": [
+                "cloudtrail:LookupEvents",
+                "ec2:RequestSpotInstances",
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "ec2:PurchaseReservedInstancesOffering",
+                "ec2:AcceptReservedInstancesExchangeQuote",
+                "ec2:CreateReservedInstancesListing",
+                "iam:AddUserToGroup",
+                "iam:AttachGroupPolicy",
+                "iam:AttachRolePolicy",
+                "iam:AttachUserPolicy",
+                "iam:ChangePassword",
+                "iam:CreateAccessKey",
+                "iam:CreateInstanceProfile",
+                "iam:CreateLoginProfile",
+                "iam:CreatePolicyVersion",
+                "iam:CreateRole",
+                "iam:CreateUser",
+                "iam:DetachUserPolicy",
+                "iam:PassRole",
+                "iam:PutGroupPolicy",
+                "iam:PutRolePolicy",
+                "iam:PutUserPermissionsBoundary",
+                "iam:PutUserPolicy",
+                "iam:SetDefaultPolicyVersion",
+                "iam:UpdateAccessKey",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:UpdateLoginProfile",
+                "iam:UpdateUser",
+                "iam:DeleteRole",
+                "iam:DeleteAccessKey",
+                "iam:ListUsers",
+                "iam:UpdateServiceSpecificCredential",
+                "lambda:AddLayerVersionPermission",
+                "lambda:AddPermission",
+                "lambda:CreateFunction",
+                "lambda:GetPolicy",
+                "lambda:ListTags",
+                "lambda:PutProvisionedConcurrencyConfig",
+                "lambda:TagResource",
+                "lambda:UntagResource",
+                "lambda:UpdateFunctionCode",
+                "lambda:GetEventSourceMapping",
+                "lightsail:Create*",
+                "lightsail:Delete*",
+                "lightsail:DownloadDefaultKeyPair",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:Start*",
+                "lightsail:Update*",
+                "organizations:CreateAccount",
+                "organizations:CreateOrganization",
+                "organizations:InviteAccountToOrganization",
+                "organizations:LeaveOrganization",
+                "organizations:AcceptHandshake",
+                "s3:DeleteBucket",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutBucketAcl",
+                "s3:PutBucketOwnershipControls",
+                "s3:DeleteBucketPolicy",
+                "s3:ObjectOwnerOverrideToBucketOwner",
+                "s3:PutAccountPublicAccessBlock",
+                "s3:PutBucketPolicy",
+                "s3:ListAllMyBuckets",
+                "s3:CreateBucket",
+                "s3:PutBucketCors",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "s3:PutEncryptionConfiguration",
+                "savingsplans:CreateSavingsPlan",
+                "ecs:CreateService",
+                "ecs:CreateCluster",
+                "ecs:RegisterTaskDefinition",
+                "ecr:GetAuthorizationToken",
+                "bedrock:CreateModelInvocationJob",
+                "bedrock:InvokeModelWithResponseStream",
+                "bedrock:CreateFoundationModelAgreement",
+                "bedrock:PutFoundationModelEntitlement",
+                "bedrock:InvokeModel",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateProcessingJob",
+                "sts:GetSessionToken",
+                "sts:GetFederationToken",
+                "amplify:CreateDeployment",
+                "amplify:CreateBackendEnvironment",
+                "codebuild:CreateProject",
+                "glue:CreateJob",
+                "sns:GetSMSAttributes",
+                "mediapackagev2:CreateChannel",
+                "logs:PutLogEvents",
+                "xray:CallWithBearerToken",
+                "ssm:SendCommand",
+                "ssm:StartSession",
+                "autoscaling:CreateAutoScalingGroup",
+                "autoscaling:UpdateAutoScalingGroup",
+                "autoscaling:SetDesiredCapacity",
+                "secretsmanager:GetSecretValue",
+                "ssm:GetParameter*",
+                "kms:CreateKey",
+                "kms:CreateAlias",
+                "kms:CreateCustomKeyStore",
+                "kms:Enable*",
+                "kms:Put*",
+                "kms:Update*",
+                "kms:Revoke*",
+                "kms:Disable*",
+                "kms:Delete*",
+                "kms:TagResource",
+                "kms:UntagResource",
+                "kms:Replicate*",
+                "kms:Connect*",
+                "kms:Cancel*",
+                "kms:Retire*",
+                "kms:Schedule*",
+                "kms:Rotate*",
+                "dynamodb:CreateTable",
+                "lambda:InvokeFunction",
+                "ses:Send*",
+                "ses:Create*",
+                "ses:Get*",
+                "ses:List*",
+                "ses:Delete*",
+                "ses:Put*",
+                "ses:Update*",
+                "ses:TagResource",
+                "ses:UntagResource",
+                "ses:Set*",
+                "ses:Describe*",
+                "sns:Publish",
+                "cloudtrail:StopLogging",
+                "cloudtrail:DeleteTrail",
+                "s3:PutBucketVersioning",
+                "s3:PutBucketObjectLockConfiguration",
+                "s3:PutObjectRetention",
+                "s3:PutObjectLegalHold",
+                "backup:DeleteRecoveryPoint",
+                "backup:DeleteBackupVault",
+                "rds:DeleteDBSnapshot",
+                "cloudformation:DeleteStack",
+                "iam:CreateServiceSpecificCredential",
+                "iam:ResetServiceSpecificCredential",
+                "sts:AssumeRole",
+                "ecs:RunTask",
+                "ecs:UpdateService",
+                "apprunner:CreateService",
+                "apprunner:UpdateService",
+                "apprunner:StartDeployment",
+                "apprunner:ResumeService",
+                "apprunner:TagResource",
+                "apprunner:UntagResource",
+                "sagemaker:CreateTrainingJob",
+                "sagemaker:CreateEndpoint",
+                "bedrock-mantle:Create*",
+                "bedrock-mantle:Delete*",
+                "bedrock-mantle:Update*",
+                "bedrock-mantle:Put*",
+                "bedrock-mantle:Cancel*",
+                "bedrock-mantle:Associate*",
+                "bedrock-mantle:Disassociate*",
+                "bedrock-mantle:ArchiveProject",
+                "bedrock-mantle:TagResource",
+                "bedrock-mantle:UntagResource",
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:AcceptAgreementApprovalRequest",
+                "apprunner:DeleteService",
+                "ecs:ExecuteCommand",
+                "ecs:StartTask",
+                "ecs:CreateTaskSet",
+                "ecs:UpdateTaskSet",
+                "ecs:UpdateServicePrimaryTaskSet",
+                "ecs:CreateExpressGatewayService",
+                "ecs:UpdateExpressGatewayService",
+                "ecs:RegisterDaemonTaskDefinition",
+                "ecs:CreateDaemon",
+                "ecs:UpdateDaemon",
+                "application-autoscaling:RegisterScalableTarget",
+                "application-autoscaling:PutScalingPolicy",
+                "sagemaker:CreateNotebookInstance",
+                "sagemaker:CreateTransformJob",
+                "autoscaling:DeleteAutoScalingGroup",
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:ModifyLaunchTemplate",
+                "sagemaker:CreateCluster",
+                "secretsmanager:PutResourcePolicy",
+                "sagemaker:CreateHyperParameterTuningJob",
+                "sagemaker:CreateCompilationJob",
+                "sagemaker:CreateOptimizationJob",
+                "sagemaker:CreateApp",
+                "sagemaker:CreateMlflowTrackingServer",
+                "sagemaker:CreatePartnerApp",
+                "sagemaker:CreateJob",
+                "ssm:ResumeSession",
+                "lambda:InvokeFunctionUrl",
+                "lambda:InvokeAsync",
+                "ssm:PutParameter",
+                "ssm:DescribeParameters",
+                "ssm:DeleteParameter",
+                "ssm:DeleteParameters",
+                "ssm:PutResourcePolicy",
+                "secretsmanager:TagResource",
+                "secretsmanager:UntagResource",
+                "bedrock-mantle:CallWithBearerToken",
+                "bedrock:CallWithBearerToken",
+                "lambda:CreateFunctionUrlConfig",
+                "lambda:UpdateFunctionUrlConfig",
+                "lambda:CreateEventSourceMapping",
+                "lambda:UpdateEventSourceMapping",
+                "lambda:InvokeWebFunctionEndpoint",
+                "lambda:CreateWebFunction",
+                "lambda:CreateWebFunctionRevision",
+                "lambda:CreateWebFunctionEndpoint",
+                "lambda:UpdateWebFunctionEndpoint",
+                "aws-marketplace:AcceptAgreementPaymentRequest",
+                "aws-marketplace:UpdatePurchaseOrders",
+                "aws-marketplace:CancelAgreement",
+                "aws-marketplace:Unsubscribe",
+                "aws-marketplace:AcceptAgreementCancellationRequest",
+                "aws-marketplace:RejectAgreementPaymentRequest",
+                "aws-marketplace:RejectAgreementCancellationRequest",
+                "aws-external-anthropic:CreateInference",
+                "aws-external-anthropic:CreateBatchInference",
+                "aws-external-anthropic:CallWithBearerToken",
+                "aws-external-anthropic:AssumeConsole",
+                "bedrock-agentcore:InvokeHarness",
+                "bedrock:InvokeAgent",
+                "bedrock:InvokeFlow",
+                "bedrock:StartFlowExecution",
+                "bedrock:RetrieveAndGenerate",
+                "payments:*",
+                "invoicing:*",
+                "tax:GetTaxRegistration",
+                "tax:ListTaxRegistrations",
+                "tax:GetTaxRegistrationDocument",
+                "tax:ListSupplementalTaxRegistrations",
+                "tax:GetTaxInheritance",
+                "tax:GetExemptions",
+                "tax:PutTaxRegistration",
+                "tax:BatchPutTaxRegistration",
+                "tax:DeleteTaxRegistration",
+                "tax:BatchDeleteTaxRegistration",
+                "tax:PutSupplementalTaxRegistration",
+                "tax:DeleteSupplementalTaxRegistration",
+                "tax:PutTaxInheritance",
+                "tax:UpdateExemptions"
+              ],
+              "Resource": [
+                "*"
+              ]
+            },
+            {
+              "Effect": "Deny",
+              "Action": [
+                "kms:CreateGrant"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Null": {
+                  "kms:ViaService": "true"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "createdDate": "2026-11-06T00:37:07.000Z",
-    "lastUpdatedDate": "2026-12-15T18:07:08.000Z"
+    "lastUpdatedDate": "2026-12-23T03:03:13.000Z"
   },
   "AWSCODAPermissionsBoundary": {
     "arn": "arn:aws:iam::aws:policy/AWSCODAPermissionsBoundary",
@@ -1728558,5 +1729715,96 @@
     },
     "createdDate": "2026-12-17T14:41:30.000Z",
     "lastUpdatedDate": "2026-12-17T14:41:30.000Z"
+  },
+  "AWSContinuumIntegrationsServiceRolePolicy": {
+    "arn": "arn:aws:iam::aws:policy/aws-service-role/AWSContinuumIntegrationsServiceRolePolicy",
+    "latestVersionId": "v1",
+    "versionsCount": 1,
+    "versions": {
+      "v1": {
+        "createdDate": "2026-12-22T18:53:22.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreateTaggedResourceGateways",
+              "Effect": "Allow",
+              "Action": "vpc-lattice:CreateResourceGateway",
+              "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/AWSContinuumManaged": "true",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AWSContinuumManaged"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "TagResourceGatewaysOnCreate",
+              "Effect": "Allow",
+              "Action": "vpc-lattice:TagResource",
+              "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/AWSContinuumManaged": "true",
+                  "aws:ResourceTag/AWSContinuumManaged": "true",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "AWSContinuumManaged"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "ManageTaggedResourceGateways",
+              "Effect": "Allow",
+              "Action": [
+                "vpc-lattice:GetResourceGateway",
+                "vpc-lattice:DeleteResourceGateway"
+              ],
+              "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AWSContinuumManaged": "true",
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            },
+            {
+              "Sid": "DescribeNetworking",
+              "Effect": "Allow",
+              "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "CreateVpcLatticeServiceLinkedRole",
+              "Effect": "Allow",
+              "Action": "iam:CreateServiceLinkedRole",
+              "Resource": "arn:aws:iam::*:role/aws-service-role/vpc-lattice.amazonaws.com/AWSServiceRoleForVpcLattice",
+              "Condition": {
+                "StringLike": {
+                  "iam:AWSServiceName": "vpc-lattice.amazonaws.com"
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "createdDate": "2026-12-22T18:53:22.000Z",
+    "lastUpdatedDate": "2026-12-22T18:53:22.000Z"
   }
 }
