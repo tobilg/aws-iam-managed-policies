@@ -1608861,8 +1608861,8 @@
   },
   "SageMakerStudioEMRContainersSystemNamespaceRolePolicy": {
     "arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRContainersSystemNamespaceRolePolicy",
-    "latestVersionId": "v7",
-    "versionsCount": 7,
+    "latestVersionId": "v8",
+    "versionsCount": 8,
     "versions": {
       "v1": {
         "createdDate": "2025-10-23T18:34:06.000Z",
@@ -1609205,10 +1609205,111 @@
             }
           ]
         }
+      },
+      "v8": {
+        "createdDate": "2025-10-23T18:34:06.000Z",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AssumeProjectRoles",
+              "Effect": "Allow",
+              "Action": [
+                "sts:AssumeRole"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "TagSessionProjectRoles",
+              "Effect": "Allow",
+              "Action": [
+                "sts:TagSession"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*"
+              ],
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "LakeFormationAuthorizedCaller"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:RequestTag/LakeFormationAuthorizedCaller": "EMR on EKS Engine",
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "SetContextProjectRoles",
+              "Effect": "Allow",
+              "Action": [
+                "sts:SetContext"
+              ],
+              "Resource": [
+                "arn:aws:iam::*:role/datazone_usr_role_*"
+              ],
+              "Condition": {
+                "ForAllValues:ArnEquals": {
+                  "sts:RequestContextProviders": [
+                    "arn:aws:iam::aws:contextProvider/IdentityCenter"
+                  ]
+                },
+                "Null": {
+                  "sts:RequestContextProviders": "false"
+                },
+                "StringEquals": {
+                  "aws:ResourceTag/AmazonDataZoneProject": "${aws:PrincipalTag/AmazonDataZoneProject}"
+                }
+              }
+            },
+            {
+              "Sid": "AssumeTaggedExecutionRole",
+              "Effect": "Allow",
+              "Action": [
+                "sts:AssumeRole",
+                "sts:TagSession",
+                "sts:SetContext"
+              ],
+              "Resource": "arn:aws:iam::*:role/${aws:PrincipalTag/AmazonDataZoneExecutionRolePath}",
+              "Condition": {
+                "ForAllValues:StringEquals": {
+                  "aws:TagKeys": [
+                    "LakeFormationAuthorizedCaller"
+                  ]
+                },
+                "StringEquals": {
+                  "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                },
+                "StringEqualsIfExists": {
+                  "aws:RequestTag/LakeFormationAuthorizedCaller": "EMR on EKS Engine"
+                },
+                "ForAllValues:ArnEquals": {
+                  "sts:RequestContextProviders": [
+                    "arn:aws:iam::aws:contextProvider/IdentityCenter"
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "EmrEksCert",
+              "Effect": "Allow",
+              "Action": "emr-containers:CreateCertificate",
+              "Resource": "*"
+            }
+          ]
+        }
       }
     },
     "createdDate": "2025-10-23T18:34:06.000Z",
-    "lastUpdatedDate": "2026-11-13T21:17:07.000Z"
+    "lastUpdatedDate": "2026-12-30T18:00:29.000Z"
   },
   "AmazonApplicationRecoveryControllerRegionSwitchPlanExecutionPolicy": {
     "arn": "arn:aws:iam::aws:policy/AmazonApplicationRecoveryControllerRegionSwitchPlanExecutionPolicy",
